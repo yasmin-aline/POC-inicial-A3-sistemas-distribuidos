@@ -1,0 +1,24 @@
+Texto principal                               #14262a / #ffffff  15.67:1  mín 4.5  OK
+Texto principal sobre fundo da página         #14262a / #f4f7f6  14.53:1  mín 4.5  OK
+Texto secundário                              #4a5f63 / #ffffff   6.76:1  mín 4.5  OK
+Texto secundário sobre fundo da página        #4a5f63 / #f4f7f6   6.27:1  mín 4.5  OK
+Aba inativa (texto secundário)                #4a5f63 / #fafcfb   6.56:1  mín 4.5  OK
+Aba ativa / link (verde-marca)                #0e6b63 / #ffffff   6.36:1  mín 4.5  OK
+Botão: texto branco                           #ffffff / #0e6b63   6.36:1  mín 4.5  OK
+Botão ao passar o mouse                       #ffffff / #0a4f49   9.43:1  mín 4.5  OK
+Cabeçalho: marca                              #ffffff / #0a4f49   9.43:1  mín 4.5  OK
+Cabeçalho: link                               #cfeae6 / #0a4f49   7.44:1  mín 4.5  OK
+Risco BAIXO (texto)                           #1d7a3e / #e6f4ea   4.73:1  mín 4.5  OK
+Risco MÉDIO (texto)                           #8a5a00 / #fff3d6   5.37:1  mín 4.5  OK
+Risco ALTO (texto)                            #b3261e / #fde8e6   5.56:1  mín 4.5  OK
+Próximo passo                                 #0a4f49 / #e3f3f1   8.24:1  mín 4.5  OK
+Erro                                          #6e1510 / #fde8e6  10.05:1  mín 4.5  OK
+Aviso informativo                             #5e3d00 / #fff3d6   8.88:1  mín 4.5  OK
+Ícone do selo BAIXO (branco)                  #ffffff / #1d7a3e   5.38:1  mín 3  OK
+Ícone do selo MÉDIO (branco)                  #ffffff / #8a5a00   5.93:1  mín 3  OK
+Ícone do selo ALTO (branco)                   #ffffff / #b3261e   6.54:1  mín 3  OK
+Borda da área de envio (antes)                #9dbcb8 / #fafcfb   1.98:1  mín 3  FALHA
+Borda da área de envio (depois)               #5f8a85 / #fafcfb   3.73:1  mín 3  OK
+Foco (antes)                                  #5ab3a9 / #ffffff   2.48:1  mín 3  FALHA
+Foco (depois)                                 #0e6b63 / #ffffff   6.36:1  mín 3  OK
+Foco no cabeçalho escuro                      #ffffff / #0a4f49   9.43:1  mín 3  OK

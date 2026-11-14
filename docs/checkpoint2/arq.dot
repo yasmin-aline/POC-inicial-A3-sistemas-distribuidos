@@ -1,0 +1,31 @@
+digraph G {
+  rankdir=TB; nodesep=0.7; ranksep=0.55; pad=0.25; newrank=true;
+  fontname="Inter"; node [fontname="Inter", fontsize=14, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#8aa5a1", penwidth=1.4, margin="0.18,0.1"];
+  edge [fontname="Inter", fontsize=12, color="#355c57", penwidth=1.6, arrowsize=0.8];
+
+  subgraph cluster_cli { label=<<B>Cliente — navegador (View)</B>>; style="rounded,filled"; fillcolor="#eef6f5"; color="#8aa5a1"; fontsize=15;
+    tela [label=<<B>Página web</B>  ·  HTML + CSS + JS<BR/><FONT POINT-SIZE="12">telas: Enviar print · Colar texto</FONT>>, fillcolor="#d9efe9"];
+  }
+
+  subgraph cluster_srv { label=<<B>Servidor — Java 17 / Spring Boot</B>>; style="rounded,filled"; fillcolor="#f7faf9"; color="#8aa5a1"; fontsize=15;
+    ctrl [label=<<B>Controller</B><BR/>PixSeguroController · ApiExceptionHandler<BR/><FONT POINT-SIZE="12">valida a entrada (DTOs) e traduz erros em HTTP</FONT>>, fillcolor="#fff4d6"];
+    svc  [label=<<B>Service</B> (regras de negócio)<BR/>AnaliseImagemService <FONT COLOR="#b3261e"><B>(novo)</B></FONT> · AnaliseMensagemService<BR/>PixPreflightService · ChaveService>, fillcolor="#fff4d6"];
+    ia   [label=<<B>IA</B><BR/>AnalisadorGemini (texto e imagem)<BR/>AnalisadorPorRegras (local)>, fillcolor="#fff4d6"];
+    model[label=<<B>Model / Repository</B><BR/>Denuncia · PixTentativa · CenarioPixDemo<BR/><FONT POINT-SIZE="12">JPA + Flyway</FONT>>, fillcolor="#fff4d6"];
+  }
+
+  gem [label=<<B>API Gemini</B> (Google)<BR/><FONT POINT-SIZE="12">serviço externo, via HTTPS</FONT>>, fillcolor="#f3e6fb", color="#9a6bc4"];
+  db  [label=<<B>Banco de dados</B><BR/>H2 (local) · PostgreSQL (opcional)>, shape=cylinder, style="filled", fillcolor="#e3eefc", color="#6b8fc4"];
+
+  tela -> ctrl [dir=both, label="  HTTP/JSON · multipart (print)"];
+  ctrl -> svc;
+  svc -> ia;
+  svc -> model;
+  ia -> gem [label="  HTTPS\n  (chave só no servidor)", color="#9a6bc4", fontcolor="#6b3f8f"];
+  model -> db [label="  SQL"];
+
+  note [shape=note, style=filled, fillcolor="#fde8e6", color="#b3261e", fontsize=12,
+        label=<<B>Privacidade do print</B><BR ALIGN="LEFT"/>• vive só na memória da requisição<BR ALIGN="LEFT"/>• não vai ao banco, a arquivo nem a log<BR ALIGN="LEFT"/>• resposta: imagemArmazenada = false<BR ALIGN="LEFT"/>>];
+  {rank=same; svc; note}
+  svc -> note [style=dashed, arrowhead=none, color="#b3261e"];
+}

@@ -1,0 +1,22 @@
+digraph G {
+  rankdir=LR; nodesep=0.55; ranksep=0.9; pad=0.25; newrank=true;
+  fontname="Inter"; node [fontname="Inter", fontsize=14, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#8aa5a1", penwidth=1.4, margin="0.18,0.1"];
+  edge [fontname="Inter", fontsize=12, color="#355c57", penwidth=1.6, arrowsize=0.8];
+
+  user [label=<<B>Usuário</B><BR/><FONT POINT-SIZE="12">celular ou computador<BR/>navegador comum</FONT>>, fillcolor="#eef6f5"];
+  git  [label=<<B>GitHub</B><BR/><FONT POINT-SIZE="12">repositório do código<BR/>(branch main)</FONT>>, fillcolor="#f2f2f2", color="#888888"];
+
+  subgraph cluster_render { label=<<B>Nuvem — Render (Web Service, Docker)</B>>; style="rounded,filled"; fillcolor="#f7faf9"; color="#8aa5a1"; fontsize=15;
+    proxy [label=<<B>Proxy HTTPS do Render</B><BR/><FONT POINT-SIZE="12">certificado TLS · X-Forwarded-For</FONT>>, fillcolor="#e3eefc", color="#6b8fc4"];
+    app   [label=<<B>Pix Seguro</B> — contêiner Spring Boot<BR/><FONT POINT-SIZE="12">página web + API REST + Swagger<BR/>limite: 10 prints/min por IP<BR/>/actuator/health</FONT>>, fillcolor="#fff4d6"];
+    db    [label=<<B>Banco</B><BR/><FONT POINT-SIZE="12">H2 em memória (demo)<BR/>PostgreSQL (opcional)</FONT>>, shape=cylinder, style=filled, fillcolor="#e3eefc", color="#6b8fc4"];
+  }
+
+  gem [label=<<B>API Gemini</B> (Google)<BR/><FONT POINT-SIZE="12">lê o print e devolve o risco<BR/>chave GEMINI_API_KEY<BR/>só no servidor</FONT>>, fillcolor="#f3e6fb", color="#9a6bc4"];
+
+  user -> proxy [dir=both, label="  HTTPS"];
+  proxy -> app  [dir=both, label="  HTTP"];
+  app -> db     [label="  JDBC"];
+  app -> gem    [label="  HTTPS", color="#9a6bc4", fontcolor="#6b3f8f"];
+  git -> app    [label="  push → build\n  e deploy automático", style=dashed, color="#888888", fontcolor="#555555"];
+}

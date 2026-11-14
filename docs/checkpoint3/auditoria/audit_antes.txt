@@ -1,0 +1,8 @@
+== estado inicial: 0 violações, 37 regras ok, incompletas=['aria-prohibited-attr']
+== resultado ALTO: 1 violações, 42 regras ok, incompletas=['aria-prohibited-attr']
+  - serious nested-interactive | Interactive controls must not be nested | ['#zona']
+== resultado BAIXO: 1 violações, 40 regras ok, incompletas=['aria-prohibited-attr']
+  - serious nested-interactive | Interactive controls must not be nested | ['#zona']
+== erro 503: 1 violações, 39 regras ok, incompletas=['aria-prohibited-attr']
+  - serious nested-interactive | Interactive controls must not be nested | ['#zona']
+== aba texto: 0 violações, 39 regras ok, incompletas=['aria-prohibited-attr']

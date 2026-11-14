@@ -10,13 +10,26 @@ API Java 17 + Spring Boot que simula uma pré-análise de uma tentativa Pix **an
 mvn spring-boot:run
 ```
 
-- Swagger UI: `http://localhost:8080/swagger-ui.html`
-- Cenários sintéticos: `GET /api/sandbox/pix/cenarios`
-- Pré-análise: `POST /api/sandbox/pix/preflight`
-- Consulta do registro: `GET /api/sandbox/pix/tentativas/{id}`
+- Tela web: `http://localhost:8080/` (criar conta ou entrar; depois enviar print ou colar texto)
+- Swagger UI: `http://localhost:8080/swagger-ui.html` (botão **Authorize** para colar o token JWT)
 - Saúde: `GET /actuator/health`
 
-A raiz de testes é H2 em memória. Flyway aplica migrations versionadas; o Hibernate só valida o schema. Os exemplos de denúncia são seedados de forma idempotente, por padrão (`PIXSEGURO_SEED_DEMO=true`).
+Por padrão o banco é H2 em memória (nada para instalar). Com MySQL: veja [`docs/MYSQL.md`](docs/MYSQL.md) ou rode tudo com `docker compose up --build`.
+Flyway aplica migrations versionadas (uma pasta por banco). Os exemplos de denúncia são seedados de forma idempotente, por padrão (`PIXSEGURO_SEED_DEMO=true`).
+
+## Autenticação (JWT)
+
+Todas as rotas `/api/**` exigem `Authorization: Bearer <token>`, exceto `/api/auth/**`. O token (HS256, 120 min) é assinado com `JWT_SECRET` (32+ caracteres; sem ela a chave é aleatória e os logins caem a cada reinício). Senhas são guardadas com BCrypt.
+
+| Recurso | Rotas | Quem enxerga |
+|---|---|---|
+| Cadastro e login | `POST /api/auth/register`, `POST /api/auth/login` | público (com limite de tentativas por IP) |
+| Usuário | `GET/PUT/DELETE /api/usuarios/eu` | só a própria conta |
+| Alertas (denúncias) | `POST /api/denuncias`, `GET /api/denuncias`, `GET/PUT/DELETE /api/denuncias/{id}` | cada pessoa vê e altera só os seus; ao apagar a conta o alerta fica para a comunidade, sem dono |
+| Transações simuladas | `POST /api/sandbox/pix/preflight`, `GET /api/sandbox/pix/tentativas`, `GET/PATCH/DELETE /api/sandbox/pix/tentativas/{id}` | só da própria conta; ao apagar a conta elas são apagadas junto |
+| Cenários de demonstração | `GET /api/sandbox/pix/cenarios` | qualquer conta logada |
+
+Recurso de outra pessoa responde `404` (não revela que existe). Sem token ou com token inválido/expirado: `401`.
 
 ## Fluxo principal
 
@@ -30,19 +43,45 @@ Códigos da decisão:
 
 Os pesos são heurísticas demonstrativas, não probabilidades calibradas. Consulte [GUIA-CODIGO-E-SWAGGER.md](GUIA-CODIGO-E-SWAGGER.md) para o mapa completo dos componentes e cenários passo a passo no Swagger.
 
+## Analisar print da conversa (novo)
+
+Em vez de colar o texto, a pessoa envia uma foto/print da conversa (por exemplo, do WhatsApp). A IA (Gemini, multimodal) lê a imagem, transcreve o texto, procura sinais de golpe e devolve risco, sinais, orientação e o texto que leu.
+
+- Rota: `POST /api/mensagens/analise-imagem` (`multipart/form-data`, campo `imagem`).
+- Formatos: PNG, JPEG ou WEBP, até 5 MB. O tipo é conferido pelos bytes do arquivo, não pelo cabeçalho.
+- **A imagem não é guardada**: fica só na memória da requisição (sem tabela, sem arquivo temporário, sem log). A resposta traz `imagemArmazenada: false`.
+- Exige `GEMINI_API_KEY` (não há OCR local). Sem a IA a rota responde `503` e a tela sugere colar o texto, que continua funcionando pelo motor de regras.
+- Outros códigos: `400` (sem arquivo), `413` (maior que 5 MB), `415` (formato inválido), `422` (a imagem não parece uma conversa legível).
+- `GEMINI_BASE_URL` permite apontar para um servidor simulado (usado nos testes).
+- **Limite de uso:** 10 análises de print por IP por minuto (`PIXSEGURO_LIMITE_IMAGEM_POR_MINUTO`, `0` desliga). Acima disso: `429` com `Retry-After`.
+
+```bash
+curl -X POST http://localhost:8080/api/mensagens/analise-imagem -F "imagem=@docs/exemplos/print-falso-parente.png"
+```
+
+Prints de exemplo (fictícios) em `docs/exemplos/`.
+
 ## Persistência e migrations
 
 - `V1__cria_tabela_denuncia.sql`
 - `V2__cria_tabela_pix_tentativa.sql`
 - `V3__cria_cenarios_demo.sql`
+- `V4__cria_tabela_usuario.sql`
+- `V5__vincula_dados_ao_usuario.sql` (dono do alerta e da transação, observação da transação)
 
-H2 em memória é o padrão. PostgreSQL também é suportado pelas dependências. Para outra base, configure `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD`. Um deploy padrão no Render não cria banco persistente por si só; configure PostgreSQL se os registros precisarem sobreviver a reinícios.
+Há uma pasta de migrations por banco (`db/migration/h2`, `mysql`, `postgresql`); o Flyway escolhe a pasta pelo banco em uso.
+
+- **H2 em memória** é o padrão (testes e uso rápido).
+- **MySQL**: `SPRING_PROFILES_ACTIVE=mysql` + `SPRING_DATASOURCE_USERNAME` / `SPRING_DATASOURCE_PASSWORD` (e `SPRING_DATASOURCE_URL` para um servidor em nuvem). Guia completo, inclusive como recuperar a senha do Workbench: [`docs/MYSQL.md`](docs/MYSQL.md).
+- **PostgreSQL**: `SPRING_DATASOURCE_URL=jdbc:postgresql://...` com usuário e senha.
+
+Um deploy padrão no Render não cria banco persistente por si só; aponte `SPRING_DATASOURCE_*` para um banco em nuvem se os registros precisarem sobreviver a reinícios.
 
 ## Gemini e fallback
 
 - Sem `GEMINI_API_KEY`, a mensagem é analisada pelo motor local de regras.
 - Com a chave, o servidor chama Gemini; não coloque segredo no cliente/front-end.
-- Modelo configurável por `GEMINI_MODEL` (padrão `gemini-2.5-flash`).
+- Modelo configurável por `GEMINI_MODEL` (padrão `gemini-3.5-flash-lite`).
 - Se o Gemini falhar, o motor local continua a análise.
 - `PIXSEGURO_IA_OFFLINE=true` simula indisponibilidade remota.
 
@@ -52,10 +91,22 @@ H2 em memória é o padrão. PostgreSQL também é suportado pelas dependências
 mvn clean test
 ```
 
+68 testes automatizados (JUnit 5 + Spring Boot Test), com H2 em memória, incluindo login/JWT, CRUD de usuários, alertas e transações, posse dos dados e erros da API. A análise de print é testada com um Gemini falso, sem gastar cota. Detalhes, roteiro manual e auditoria da interface em [`docs/TESTES.md`](docs/TESTES.md).
+
+## Publicar na nuvem
+
+Passo a passo para o Render (Docker): [`docs/DEPLOY-RENDER.md`](docs/DEPLOY-RENDER.md).
+
+## Documentação do 3º checkpoint
+
+- [`docs/ACESSIBILIDADE-E-CORES.md`](docs/ACESSIBILIDADE-E-CORES.md): recursos de acessibilidade, paleta e contrastes.
+- `docs/checkpoint3/`: arquitetura na nuvem, fluxo da análise de print, prints de evidência e scripts de auditoria.
+- [`docs/roteiro-video-demo.md`](docs/roteiro-video-demo.md): roteiro do vídeo de demonstração.
+
 ## Rotas preservadas do fluxo original
 
 `POST /api/chaves/consulta`, `POST /api/mensagens/analise`, `GET /api/autodiagnostico/perguntas`, `POST /api/autodiagnostico`, `POST /api/decisao` e `POST /api/denuncias` continuam disponíveis para os outros ramos do fluxograma.
 
 ## Limites
 
-A reputação é local e baseada em relatos não verificados. A API de demonstração não tem autenticação, rate limiting nem moderação de denúncias; não a use para coletar relatos reais. H2 é volátil, SHA-256 simples não é segredo, e nenhum dado de tentativa deve ser interpretado como evidência bancária oficial.
+O print enviado pode conter dados de terceiros: use apenas conversas suas e, na demonstração, os exemplos fictícios. A leitura depende de um serviço externo (Gemini) e pode errar. A reputação é local e baseada em relatos não verificados. A API exige login (JWT) e limita tentativas por IP, mas não há moderação de denúncias nem recuperação de senha; não a use para coletar relatos reais. O limitador é em memória (vale por instância). H2 é volátil, SHA-256 simples não é segredo, e nenhum dado de tentativa deve ser interpretado como evidência bancária oficial.

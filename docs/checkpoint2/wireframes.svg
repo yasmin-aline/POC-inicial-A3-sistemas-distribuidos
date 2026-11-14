@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="780" viewBox="0 0 1920 780" font-family="Inter, DejaVu Sans, sans-serif">
+<rect width="1920" height="780" fill="#ffffff"/>
+<text x="330" y="52" font-size="26" fill="#111" font-weight="700" text-anchor="middle">1. Escolher o print</text>
+<rect x="40" y="70" width="580" height="670" rx="10" fill="#fafafa" stroke="#555" stroke-width="3"/>
+<rect x="40" y="70" width="580" height="56" rx="10" fill="#e5e5e5" stroke="#555" stroke-width="3"/>
+<text x="62" y="106" font-size="21" fill="#333" font-weight="700" text-anchor="start">Pix Seguro</text>
+<text x="600" y="106" font-size="16" fill="#777" font-weight="400" text-anchor="end">API</text>
+<text x="68" y="170" font-size="27" fill="#222" font-weight="700" text-anchor="start">Esta mensagem parece golpe?</text>
+<line x1="68" y1="196" x2="510" y2="196" stroke="#aaa" stroke-width="3" stroke-linecap="round"/>
+<rect x="68" y="222" width="524" height="456" rx="8" fill="#ffffff" stroke="#555" stroke-width="2.5"/>
+<rect x="68" y="222" width="262" height="44" rx="8" fill="#dcdcdc" stroke="#555" stroke-width="2.5"/>
+<text x="199" y="251" font-size="19" fill="#222" font-weight="700" text-anchor="middle">Enviar print</text>
+<rect x="330" y="222" width="262" height="44" rx="8" fill="#f3f3f3" stroke="#555" stroke-width="2.5"/>
+<text x="461" y="251" font-size="19" fill="#777" font-weight="400" text-anchor="middle">Colar texto</text>
+<rect x="92" y="292" width="476" height="180" rx="12" fill="#fafafa" stroke="#888" stroke-width="2.5" stroke-dasharray="10 8"/>
+<text x="330" y="364" font-size="42" fill="#888" font-weight="400" text-anchor="middle">⬆</text>
+<text x="330" y="408" font-size="19" fill="#333" font-weight="700" text-anchor="middle">Arraste o print aqui ou clique</text>
+<text x="330" y="436" font-size="16" fill="#777" font-weight="400" text-anchor="middle">PNG, JPEG ou WEBP · até 5 MB</text>
+<text x="100" y="512" font-size="16" fill="#555" font-weight="400" text-anchor="start">🔒 A imagem não é guardada.</text>
+<rect x="92" y="540" width="476" height="56" rx="10" fill="#cfcfcf" stroke="#888" stroke-width="2.5"/>
+<text x="330" y="576" font-size="19" fill="#777" font-weight="700" text-anchor="middle">Analisar print (desativado)</text>
+<text x="950" y="52" font-size="26" fill="#111" font-weight="700" text-anchor="middle">2. Print selecionado</text>
+<rect x="660" y="70" width="580" height="670" rx="10" fill="#fafafa" stroke="#555" stroke-width="3"/>
+<rect x="660" y="70" width="580" height="56" rx="10" fill="#e5e5e5" stroke="#555" stroke-width="3"/>
+<text x="682" y="106" font-size="21" fill="#333" font-weight="700" text-anchor="start">Pix Seguro</text>
+<text x="1220" y="106" font-size="16" fill="#777" font-weight="400" text-anchor="end">API</text>
+<text x="688" y="170" font-size="27" fill="#222" font-weight="700" text-anchor="start">Esta mensagem parece golpe?</text>
+<line x1="688" y1="196" x2="1130" y2="196" stroke="#aaa" stroke-width="3" stroke-linecap="round"/>
+<rect x="688" y="222" width="524" height="456" rx="8" fill="#ffffff" stroke="#555" stroke-width="2.5"/>
+<rect x="688" y="222" width="262" height="44" rx="8" fill="#dcdcdc" stroke="#555" stroke-width="2.5"/>
+<text x="819" y="251" font-size="19" fill="#222" font-weight="700" text-anchor="middle">Enviar print</text>
+<rect x="950" y="222" width="262" height="44" rx="8" fill="#f3f3f3" stroke="#555" stroke-width="2.5"/>
+<text x="1081" y="251" font-size="19" fill="#777" font-weight="400" text-anchor="middle">Colar texto</text>
+<rect x="712" y="292" width="476" height="180" rx="12" fill="#fafafa" stroke="#888" stroke-width="2.5" stroke-dasharray="10 8"/>
+<rect x="736" y="308" width="100" height="148" rx="6" fill="#eeeeee" stroke="#777" stroke-width="2.5"/>
+<line x1="736" y1="308" x2="836" y2="456" stroke="#bbb" stroke-width="2" stroke-linecap="round"/>
+<line x1="836" y1="308" x2="736" y2="456" stroke="#bbb" stroke-width="2" stroke-linecap="round"/>
+<text x="860" y="360" font-size="19" fill="#222" font-weight="700" text-anchor="start">print-conversa.png</text>
+<text x="860" y="388" font-size="16" fill="#777" font-weight="400" text-anchor="start">75 KB</text>
+<text x="860" y="424" font-size="17" fill="#222" font-weight="700" text-anchor="start">Trocar imagem</text>
+<line x1="860" y1="432" x2="990" y2="432" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+<text x="720" y="512" font-size="16" fill="#555" font-weight="400" text-anchor="start">🔒 A imagem não é guardada.</text>
+<rect x="712" y="540" width="476" height="56" rx="10" fill="#555" stroke="#222" stroke-width="2.5"/>
+<text x="950" y="576" font-size="19" fill="#fff" font-weight="700" text-anchor="middle">Analisar print</text>
+<text x="950" y="640" font-size="15" fill="#777" font-weight="400" text-anchor="middle">(prévia local — ainda não enviada)</text>
+<text x="1570" y="52" font-size="26" fill="#111" font-weight="700" text-anchor="middle">3. Resultado</text>
+<rect x="1280" y="70" width="580" height="670" rx="10" fill="#fafafa" stroke="#555" stroke-width="3"/>
+<rect x="1280" y="70" width="580" height="56" rx="10" fill="#e5e5e5" stroke="#555" stroke-width="3"/>
+<text x="1302" y="106" font-size="21" fill="#333" font-weight="700" text-anchor="start">Pix Seguro</text>
+<text x="1840" y="106" font-size="16" fill="#777" font-weight="400" text-anchor="end">API</text>
+<text x="1308" y="170" font-size="27" fill="#222" font-weight="700" text-anchor="start">Esta mensagem parece golpe?</text>
+<line x1="1308" y1="196" x2="1750" y2="196" stroke="#aaa" stroke-width="3" stroke-linecap="round"/>
+<rect x="1308" y="222" width="524" height="456" rx="8" fill="#ffffff" stroke="#555" stroke-width="2.5"/>
+<rect x="1308" y="222" width="262" height="44" rx="8" fill="#dcdcdc" stroke="#555" stroke-width="2.5"/>
+<text x="1439" y="251" font-size="19" fill="#222" font-weight="700" text-anchor="middle">Enviar print</text>
+<rect x="1570" y="222" width="262" height="44" rx="8" fill="#f3f3f3" stroke="#555" stroke-width="2.5"/>
+<text x="1701" y="251" font-size="19" fill="#777" font-weight="400" text-anchor="middle">Colar texto</text>
+<rect x="1308" y="222" width="524" height="456" rx="8" fill="#ffffff" stroke="#555" stroke-width="2.5"/>
+<rect x="1308" y="222" width="524" height="84" rx="8" fill="#e0e0e0" stroke="#555" stroke-width="2.5"/>
+<circle cx="1356" cy="264" r="24" fill="#555"/>
+<text x="1356" y="274" font-size="28" fill="#fff" font-weight="700" text-anchor="middle">!</text>
+<text x="1396" y="258" font-size="24" fill="#111" font-weight="700" text-anchor="start">Parece golpe</text>
+<text x="1396" y="288" font-size="16" fill="#444" font-weight="400" text-anchor="start">Risco alto · pontuação 9/10</text>
+<text x="1332" y="342" font-size="14" fill="#666" font-weight="700" text-anchor="start">O QUE CHAMOU ATENÇÃO</text>
+<circle cx="1340" cy="370" r="4" fill="#777"/>
+<line x1="1358" y1="370" x2="1750" y2="370" stroke="#aaa" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1340" cy="398" r="4" fill="#777"/>
+<line x1="1358" y1="398" x2="1700" y2="398" stroke="#aaa" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1340" cy="426" r="4" fill="#777"/>
+<line x1="1358" y1="426" x2="1650" y2="426" stroke="#aaa" stroke-width="3" stroke-linecap="round"/>
+<text x="1332" y="474" font-size="14" fill="#666" font-weight="700" text-anchor="start">ORIENTAÇÃO</text>
+<line x1="1332" y1="498" x2="1772" y2="498" stroke="#aaa" stroke-width="3" stroke-linecap="round"/>
+<line x1="1332" y1="520" x2="1732" y2="520" stroke="#aaa" stroke-width="3" stroke-linecap="round"/>
+<rect x="1332" y="534" width="476" height="60" rx="8" fill="#e8e8e8" stroke="#888" stroke-width="2"/>
+<text x="1346" y="560" font-size="16" fill="#333" font-weight="700" text-anchor="start">Não pague agora. Confirme por outro</text>
+<text x="1346" y="582" font-size="16" fill="#333" font-weight="700" text-anchor="start">canal (ligação ou pessoalmente).</text>
+<rect x="1332" y="606" width="476" height="40" rx="8" fill="#fafafa" stroke="#888" stroke-width="2"/>
+<text x="1346" y="632" font-size="16" fill="#333" font-weight="700" text-anchor="start">▸ O que a IA leu no print</text>
+</svg>

@@ -101,11 +101,37 @@ O projeto usa Flyway em `src/main/resources/db/migration`:
 
 - `V1__cria_tabela_denuncia.sql` cria o armazenamento inicial de denúncias;
 - `V2__cria_tabela_pix_tentativa.sql` cria a auditoria das pré-análises;
-- `V3__cria_cenarios_demo.sql` cria a tabela e insere cenários sintéticos.
+- `V3__cria_cenarios_demo.sql` cria a tabela e insere cenários sintéticos;
+- `V4__cria_tabela_usuario.sql` cria `usuario` (e-mail único, senha só como hash BCrypt);
+- `V5__vincula_dados_ao_usuario.sql` acrescenta `denuncia.criada_por` (FK, `ON DELETE SET NULL`) e `pix_tentativa.usuario_id` (FK, `ON DELETE CASCADE`) e `pix_tentativa.observacao`.
 
-`spring.jpa.hibernate.ddl-auto=validate` faz o Hibernate validar o schema que Flyway criou em vez de alterá-lo silenciosamente. No desenvolvimento e testes, o padrão é H2 em memória. É possível configurar outra conexão via `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD`; a dependência PostgreSQL e o suporte de migrations estão incluídos.
+Há uma subpasta por banco (`h2`, `mysql`, `postgresql`) porque os tipos mudam (`IDENTITY` × `AUTO_INCREMENT`, `TIMESTAMP` × `DATETIME(6)`). O Flyway escolhe a pasta pelo banco em uso (`spring.flyway.locations=classpath:db/migration/{vendor}`). Para criar uma migration nova, crie o mesmo número nas três pastas.
 
-H2 em memória é reiniciado quando a aplicação reinicia. No Render, os cenários são recarregados pelas migrations somente num banco novo; o seed de denúncias de aplicação é idempotente e controlado por `PIXSEGURO_SEED_DEMO` (padrão `true`). Para persistência entre deploys, conecte um PostgreSQL persistente. O blueprint Render da PoC não cria automaticamente esse banco.
+`spring.jpa.hibernate.ddl-auto=validate` faz o Hibernate validar o schema que Flyway criou em vez de alterá-lo silenciosamente (no perfil `mysql` fica `none`). No desenvolvimento e testes, o padrão é H2 em memória. Para MySQL use `SPRING_PROFILES_ACTIVE=mysql` (veja `docs/MYSQL.md`); também é possível apontar qualquer banco via `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD`.
+
+H2 em memória é reiniciado quando a aplicação reinicia. No Render, os cenários são recarregados pelas migrations somente num banco novo; o seed de denúncias de aplicação é idempotente e controlado por `PIXSEGURO_SEED_DEMO` (padrão `true`). Para persistência entre deploys, conecte um MySQL ou PostgreSQL em nuvem. O blueprint Render da PoC não cria automaticamente esse banco.
+
+## Autenticação com JWT
+
+Pacote `security/`:
+
+- `SecurityConfig`: cadeia de filtros do Spring Security. Sem sessão (stateless), sem CSRF (não há cookie de login). `/api/auth/**` é público; qualquer outra rota `/api/**` exige token; a página, o Swagger e `/actuator/health` são públicos.
+- `JwtConfig`: cria a chave HMAC a partir de `JWT_SECRET` e os beans que **assinam** (`JwtEncoder`) e **validam** (`JwtDecoder`, HS256) os tokens. Sem `JWT_SECRET` gera uma chave aleatória e avisa no log.
+- `JwtService`: monta o token (emissor `pix-seguro`, `sub` = id do usuário, `nome`, `email`, validade de `JWT_EXPIRA_EM_MINUTOS`).
+- `UsuarioAtual`: lê o id do usuário dentro do token; os controllers passam esse id aos services, então **a posse dos dados nunca vem do corpo da requisição**.
+- `OpenApiConfig`: declara o esquema `bearerAuth` para o botão **Authorize** do Swagger.
+
+Fluxo: `POST /api/auth/register` (cria conta, 201) → `POST /api/auth/login` (devolve `accessToken`) → todas as chamadas seguintes com `Authorization: Bearer <accessToken>`. Em `UsuarioService`, o login responde o mesmo `401` para senha errada e para e-mail inexistente (e gasta o mesmo tempo, comparando com um hash falso) para não revelar quais e-mails têm conta. Trocar a senha com a senha atual errada responde `403` (e não `401`, para a tela não achar que a sessão expirou).
+
+## CRUD e posse dos dados
+
+| Entidade (edital) | Classe | Controller | Operações |
+|---|---|---|---|
+| Usuário | `Usuario` | `AuthController`, `UsuarioController` | criar (register), consultar, atualizar, excluir (`/api/usuarios/eu`) |
+| Alerta | `Denuncia` | `PixSeguroController` (criar), `DenunciaController` | criar, listar, consultar, atualizar (PUT), excluir |
+| Transação | `PixTentativa` | `PixSeguroController` (criar), `TentativaController` | criar, listar, consultar, atualizar a observação (PATCH), excluir |
+
+Os services buscam sempre por `id` **e** dono (`findByIdAndCriadaPor`, `findByIdAndUsuarioId`). Se o recurso é de outra pessoa, o resultado é "não encontrado" (`404`), igual a um id que não existe. A chave Pix nunca é guardada nem devolvida: só o hash.
 
 ## Como abrir o Swagger
 
@@ -115,7 +141,13 @@ Na raiz do projeto, execute:
 mvn spring-boot:run
 ```
 
-Abra `http://localhost:8080/swagger-ui.html`. Em **pix-seguro**, expanda as operações. As rotas novas devem aparecer junto às antigas. A sequência mais simples é:
+Abra `http://localhost:8080/swagger-ui.html`. Primeiro obtenha um token:
+
+1. Em `POST /api/auth/register`, **Try it out** com `{"nome":"Yasmin","email":"yasmin@exemplo.com","senha":"senha-segura-123"}`.
+2. Em `POST /api/auth/login`, envie `{"email":"yasmin@exemplo.com","senha":"senha-segura-123"}` e copie o valor de `accessToken`.
+3. Clique em **Authorize** (cadeado, topo da página), cole **só o token** (sem a palavra `Bearer`) e confirme. Daí em diante o Swagger envia o cabeçalho sozinho.
+
+Depois, em **pix-seguro**, expanda as operações. A sequência mais simples é:
 
 1. Execute `GET /api/sandbox/pix/cenarios`.
 2. Copie o valor de `solicitacao` do caso desejado.
@@ -279,8 +311,36 @@ Execute todos os testes na raiz:
 mvn clean test
 ```
 
-A suíte verifica regras locais, fluxos antigos, indisponibilidade da IA, cenários seedados, decisões baixa/média/alta, divergência de nome, denúncias locais, persistência/leitura por ID e validação do valor. Os fixtures são artificiais; não são dados de clientes ou do Bradesco.
+A suíte (68 testes, sempre em H2) verifica regras locais, fluxos antigos, indisponibilidade da IA, cenários seedados, decisões baixa/média/alta, divergência de nome, denúncias locais, persistência/leitura por ID, validação do valor, **login e proteção por JWT** (sem token, inválido, expirado, chave falsa), **CRUD de usuários, alertas e transações** conferindo o banco, **posse dos dados** (recurso alheio = 404) e as chaves estrangeiras (`SET NULL` e `CASCADE`). Os testes de API importam `AuthTestConfig`, que cria uma conta de teste e manda o token em toda chamada; `ContaDeTeste` cria contas reais pela API. Detalhes em `docs/TESTES.md`. Os fixtures são artificiais; não são dados de clientes ou do Bradesco.
 
 ## Limites antes de publicar
 
-A API serve para demonstração com payloads fictícios. Ela ainda não tem autenticação, autorização, rate limit nem moderação de denúncia. Não publique para coletar denúncias reais e não envie dados bancários ou conversas reais. No Render, o padrão continua H2 em memória; conecte PostgreSQL persistente e configure credenciais protegidas se precisar preservar dados. O Gemini é opcional e não representa serviço bancário.
+A API serve para demonstração com payloads fictícios. Ela tem login com JWT e limite de tentativas por IP, mas não tem recuperação de senha, confirmação de e-mail nem moderação de denúncia. Não publique para coletar denúncias reais e não envie dados bancários ou conversas reais. No Render, o padrão continua H2 em memória; conecte MySQL ou PostgreSQL em nuvem e configure credenciais protegidas (variáveis de ambiente, nunca no GitHub) se precisar preservar dados. O Gemini é opcional e não representa serviço bancário.
+
+
+## Ramo "Enviei um print da conversa" (`/api/mensagens/analise-imagem`)
+
+```mermaid
+flowchart TD
+    A[Tela web envia imagem multipart] --> B[PixSeguroController]
+    B --> C[AnaliseImagemService]
+    C --> D{Vazio, maior que 5 MB ou formato inválido?}
+    D -- Sim --> E[400 / 413 / 415]
+    D -- Não --> F{Gemini configurado e disponível?}
+    F -- Não --> G[503: cole o texto]
+    F -- Sim --> H[AnalisadorGemini.analisarImagem: base64 inline]
+    H --> I{Imagem é uma conversa legível?}
+    I -- Não --> J[422]
+    I -- Sim --> K[Resposta: risco, sinais, dica, textoExtraido, imagemArmazenada=false]
+```
+
+- `AnaliseImagemService` não depende de repositório algum: nada do print vai ao banco. O limite de upload fica em memória (`spring.servlet.multipart.file-size-threshold=5MB`), então o Tomcat também não cria arquivo temporário.
+- `TipoImagem` lê a assinatura (magic bytes) de PNG/JPEG/WEBP; o `Content-Type` enviado pelo cliente é ignorado.
+- `AnalisadorGemini.analisarImagem` envia a imagem em `inlineData` (base64) com instruções que tratam o texto da imagem como dado não confiável (defesa contra prompt injection) e pedem `legivel`, `textoExtraido`, `risco`, `pontuacao`, `sinais` e `dica`.
+- Não há alternativa local para imagem (as regras só leem texto). Por isso, sem Gemini, a rota devolve 503 em vez de fingir uma análise.
+- Testes: `AnaliseImagemTest` sobe um servidor HTTP que imita o Gemini e exercita o parsing real; `TipoImagemTest` cobre a detecção de formato.
+
+No Swagger: abra `POST /api/mensagens/analise-imagem`, clique em *Try it out*, escolha `docs/exemplos/print-falso-parente.png` no campo `imagem` e execute.
+
+### Limite de uso (novo)
+`LimiteRequisicoesInterceptor` (registrado em `WebConfig`) conta quantas vezes cada IP chamou `/api/mensagens/analise-imagem` (limite `PIXSEGURO_LIMITE_IMAGEM_POR_MINUTO`) e `/api/auth/login` e `/api/auth/register` (limite `PIXSEGURO_LIMITE_AUTH_POR_MINUTO`, para frear tentativas de adivinhar senha) no último minuto, usando `LimitadorDeRequisicoes` (janela fixa, em memória). Passou de 10 (`PIXSEGURO_LIMITE_IMAGEM_POR_MINUTO`), a resposta é `429` com `Retry-After: 60` e a IA nem é chamada. Atrás do Render, `server.forward-headers-strategy=framework` faz o IP vir do `X-Forwarded-For`.

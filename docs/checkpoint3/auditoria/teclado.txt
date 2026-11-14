@@ -1,0 +1,21 @@
+OK    1º Tab foca o link 'Pular para o conteúdo'
+OK    Enter no link leva o foco ao conteúdo principal
+   ordem de foco: ['aba-print', 'escolher', 'BODY', 'pular', 'topo__link', 'aba-print']
+OK    Abas e botão 'Escolher imagem' são alcançáveis pelo teclado
+OK    Foco visível (3px, rgb(14, 107, 99))
+OK    Seta → move para a aba 'Colar texto'
+OK    Home volta para 'Enviar print'
+OK    Alt da prévia descreve a imagem
+OK    Após analisar, o foco vai para o título do resultado
+OK    Leitor de tela recebe o anúncio do resultado
+OK    Botão volta ao rótulo original e sem aria-busy
+OK    Trocar imagem devolve o foco ao botão 'Escolher imagem'
+OK    Erro tem role=alert e recebe foco
+OK    GIF é recusado com mensagem clara
+OK    Alvos de toque com pelo menos 44px de altura 
+OK    Sem rolagem horizontal em 320px (reflow)
+OK    Sem rolagem horizontal em 360px (reflow)
+OK    Texto a 200% sem rolagem horizontal
+OK    prefers-reduced-motion respeitado (sem transições)
+
+18/18 verificações passaram

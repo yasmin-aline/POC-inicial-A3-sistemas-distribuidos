@@ -1,0 +1,33 @@
+digraph G {
+  rankdir=TB; nodesep=0.5; ranksep=0.42; pad=0.25;
+  fontname="Inter"; node [fontname="Inter", fontsize=13, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#8aa5a1", penwidth=1.3, margin="0.16,0.09"];
+  edge [fontname="Inter", fontsize=11.5, color="#355c57", penwidth=1.4, arrowsize=0.75];
+
+  a [label=<<B>1. Usuário escolhe o print</B><BR/><FONT POINT-SIZE="11.5">botão, arrastar ou colar · prévia local</FONT>>, fillcolor="#d9efe9"];
+  b [label=<<B>2. Navegador envia</B><BR/><FONT POINT-SIZE="11.5">POST /api/mensagens/analise-imagem (multipart)</FONT>>, fillcolor="#d9efe9"];
+  l [label="Limite por IP\n(10/min)", shape=diamond, style=filled, fillcolor="#fff4d6", margin="0.05,0.05"];
+  v [label="Arquivo válido?\nvazio · ≤ 5 MB · PNG/JPEG/WebP\n(tipo lido pelos bytes)", shape=diamond, style=filled, fillcolor="#fff4d6", margin="0.05,0.05"];
+  g [label="IA disponível?\n(chave Gemini e não simulado offline)", shape=diamond, style=filled, fillcolor="#fff4d6", margin="0.05,0.05"];
+  c [label=<<B>3. Gemini lê o print</B><BR/><FONT POINT-SIZE="11.5">extrai o texto e avalia o risco<BR/>texto da imagem tratado como dado</FONT>>, fillcolor="#f3e6fb", color="#9a6bc4"];
+  q [label="É uma conversa\nlegível?", shape=diamond, style=filled, fillcolor="#fff4d6", margin="0.05,0.05"];
+  r [label=<<B>4. Resposta 200</B><BR/><FONT POINT-SIZE="11.5">risco · pontuação · sinais · dica · próximo passo<BR/>imagemArmazenada = false</FONT>>, fillcolor="#e6f4ea", color="#1d7a3e"];
+  d [label=<<B>5. Tela mostra o resultado</B><BR/><FONT POINT-SIZE="11.5">cor + ícone + texto · foco no título</FONT>>, fillcolor="#d9efe9"];
+
+  e429 [label="429\nmuitas análises", fillcolor="#fde8e6", color="#b3261e"];
+  e400 [label="400 / 413 / 415\narquivo inválido", fillcolor="#fde8e6", color="#b3261e"];
+  e503 [label="503\nIA indisponível → colar texto", fillcolor="#fde8e6", color="#b3261e"];
+  e422 [label="422\nnão parece conversa", fillcolor="#fde8e6", color="#b3261e"];
+
+  a -> b -> l;
+  l -> v [label=" dentro do limite"];
+  l -> e429 [label=" estourou", color="#b3261e", fontcolor="#b3261e"];
+  v -> g [label=" sim"];
+  v -> e400 [label=" não", color="#b3261e", fontcolor="#b3261e"];
+  g -> c [label=" sim"];
+  g -> e503 [label=" não", color="#b3261e", fontcolor="#b3261e"];
+  c -> q;
+  q -> r [label=" sim"];
+  q -> e422 [label=" não", color="#b3261e", fontcolor="#b3261e"];
+  r -> d;
+  {rank=same; l; e429} {rank=same; v; e400} {rank=same; g; e503} {rank=same; q; e422}
+}

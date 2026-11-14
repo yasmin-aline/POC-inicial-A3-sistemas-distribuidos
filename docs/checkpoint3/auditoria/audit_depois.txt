@@ -1,0 +1,5 @@
+== estado inicial: 0 violações, 37 regras ok, incompletas=['aria-prohibited-attr']
+== resultado ALTO: 0 violações, 42 regras ok, incompletas=['aria-prohibited-attr']
+== resultado BAIXO: 0 violações, 40 regras ok, incompletas=['aria-prohibited-attr']
+== erro 503: 0 violações, 39 regras ok, incompletas=['aria-prohibited-attr']
+== aba texto: 0 violações, 40 regras ok, incompletas=['aria-prohibited-attr']
