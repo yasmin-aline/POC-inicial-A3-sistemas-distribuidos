@@ -30,6 +30,10 @@ public class Denuncia {
     @Column(name = "criada_em", nullable = false)
     private Instant criadaEm = Instant.now();
 
+    /** Id do usuario que criou o alerta; nulo nos exemplos da demo ou se o autor apagou a conta. */
+    @Column(name = "criada_por")
+    private Long criadaPor;
+
     protected Denuncia() {
     }
 
@@ -39,6 +43,17 @@ public class Denuncia {
         this.jaFezPix = jaFezPix;
     }
 
+    public Denuncia(String chaveHash, String descricao, boolean jaFezPix, Long criadaPor) {
+        this(chaveHash, descricao, jaFezPix);
+        this.criadaPor = criadaPor;
+    }
+
+    public void atualizar(String descricao, boolean jaFezPix) {
+        this.descricao = descricao;
+        this.jaFezPix = jaFezPix;
+    }
+
+    public Long getCriadaPor() { return criadaPor; }
     public Long getId() { return id; }
     public String getChaveHash() { return chaveHash; }
     public String getDescricao() { return descricao; }

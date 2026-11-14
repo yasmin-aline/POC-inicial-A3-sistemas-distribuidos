@@ -1,5 +1,6 @@
 package br.com.pixseguro.web;
 
+import br.com.pixseguro.service.AnaliseImagemService;
 import br.com.pixseguro.service.AnaliseMensagemService;
 import br.com.pixseguro.service.AutodiagnosticoService;
 import br.com.pixseguro.service.CenarioPixDemoService;
@@ -7,6 +8,7 @@ import br.com.pixseguro.service.ChaveService;
 import br.com.pixseguro.service.DecisaoService;
 import br.com.pixseguro.service.DenunciaService;
 import br.com.pixseguro.service.PixPreflightService;
+import br.com.pixseguro.web.Dtos.AnaliseImagemResponse;
 import br.com.pixseguro.web.Dtos.AnaliseMensagemRequest;
 import br.com.pixseguro.web.Dtos.AnaliseMensagemResponse;
 import br.com.pixseguro.web.Dtos.AutodiagnosticoRequest;
@@ -21,22 +23,30 @@ import br.com.pixseguro.web.Dtos.DenunciaResponse;
 import br.com.pixseguro.web.Dtos.Pergunta;
 import br.com.pixseguro.web.Dtos.PreflightPixRequest;
 import br.com.pixseguro.web.Dtos.PreflightPixResponse;
+import br.com.pixseguro.security.UsuarioAtual;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.validation.Valid;
 import java.util.List;
+import org.springframework.http.MediaType;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api")
+@SecurityRequirement(name = "bearerAuth")
 public class PixSeguroController {
 
     private final ChaveService chaveService;
     private final AnaliseMensagemService analiseService;
+    private final AnaliseImagemService analiseImagemService;
     private final AutodiagnosticoService autodiagnosticoService;
     private final DecisaoService decisaoService;
     private final DenunciaService denunciaService;
@@ -44,11 +54,13 @@ public class PixSeguroController {
     private final CenarioPixDemoService cenarioService;
 
     public PixSeguroController(ChaveService chaveService, AnaliseMensagemService analiseService,
+                               AnaliseImagemService analiseImagemService,
                                AutodiagnosticoService autodiagnosticoService, DecisaoService decisaoService,
                                DenunciaService denunciaService, PixPreflightService preflightService,
                                CenarioPixDemoService cenarioService) {
         this.chaveService = chaveService;
         this.analiseService = analiseService;
+        this.analiseImagemService = analiseImagemService;
         this.autodiagnosticoService = autodiagnosticoService;
         this.decisaoService = decisaoService;
         this.denunciaService = denunciaService;
@@ -64,6 +76,12 @@ public class PixSeguroController {
     @PostMapping("/mensagens/analise")
     public AnaliseMensagemResponse analisarMensagem(@Valid @RequestBody AnaliseMensagemRequest req) {
         return analiseService.analisar(req.texto());
+    }
+
+    @Operation(summary = "Analisa um print de conversa (PNG/JPEG/WEBP, até 5 MB). A imagem não é armazenada.")
+    @PostMapping(value = "/mensagens/analise-imagem", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public AnaliseImagemResponse analisarImagem(@RequestPart("imagem") MultipartFile imagem) {
+        return analiseImagemService.analisar(imagem);
     }
 
     @GetMapping("/autodiagnostico/perguntas")
@@ -82,8 +100,8 @@ public class PixSeguroController {
     }
 
     @PostMapping("/denuncias")
-    public DenunciaResponse denunciar(@Valid @RequestBody DenunciaRequest req) {
-        return denunciaService.denunciar(req);
+    public DenunciaResponse denunciar(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody DenunciaRequest req) {
+        return denunciaService.denunciar(req, UsuarioAtual.id(jwt));
     }
 
     @Operation(summary = "Lista cenários sintéticos pré-carregados por migrations")
@@ -94,13 +112,8 @@ public class PixSeguroController {
 
     @Operation(summary = "Simula a análise antes da confirmação; não faz Pix nem bloqueia transação real")
     @PostMapping("/sandbox/pix/preflight")
-    public PreflightPixResponse preflightPix(@Valid @RequestBody PreflightPixRequest req) {
-        return preflightService.analisar(req);
-    }
-
-    @Operation(summary = "Consulta a decisão gravada de uma tentativa Pix sintética")
-    @GetMapping("/sandbox/pix/tentativas/{id}")
-    public PreflightPixResponse consultarTentativa(@PathVariable String id) {
-        return preflightService.consultar(id);
+    public PreflightPixResponse preflightPix(@AuthenticationPrincipal Jwt jwt,
+                                             @Valid @RequestBody PreflightPixRequest req) {
+        return preflightService.analisar(req, UsuarioAtual.id(jwt));
     }
 }

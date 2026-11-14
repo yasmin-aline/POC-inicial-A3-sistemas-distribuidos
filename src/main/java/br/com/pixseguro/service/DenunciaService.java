@@ -4,12 +4,15 @@ import br.com.pixseguro.domain.Denuncia;
 import br.com.pixseguro.domain.DenunciaRepository;
 import br.com.pixseguro.domain.ProximoPasso;
 import br.com.pixseguro.domain.Risco;
+import br.com.pixseguro.web.Dtos.DenunciaDetalhe;
 import br.com.pixseguro.web.Dtos.DenunciaRequest;
 import br.com.pixseguro.web.Dtos.DenunciaResponse;
 import java.util.ArrayList;
 import java.util.List;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 /** "Denuncia a chave Pix no sistema" e o que acontece depois (MED, B.O. e alerta). */
 @Service
@@ -23,11 +26,12 @@ public class DenunciaService {
         this.hasher = hasher;
     }
 
+    /** Cria o alerta e registra quem o criou. */
     @Transactional
-    public DenunciaResponse denunciar(DenunciaRequest req) {
+    public DenunciaResponse denunciar(DenunciaRequest req, Long usuarioId) {
         String hash = hasher.hash(req.chave());
-        String descricao = req.descricao() == null || req.descricao().isBlank() ? null : req.descricao().trim();
-        repo.save(new Denuncia(hash, descricao, req.jaFezPix()));
+        String descricao = limpar(req.descricao());
+        Denuncia criada = repo.save(new Denuncia(hash, descricao, req.jaFezPix(), usuarioId));
 
         long total = repo.countByChaveHash(hash);
         List<String> orientacoes = new ArrayList<>();
@@ -43,6 +47,42 @@ public class DenunciaService {
         }
         orientacoes.add("Denúncia registrada. Os próximos usuários verão o alerta ao consultar essa chave.");
 
-        return new DenunciaResponse(total, Risco.deDenuncias(total), true, passo, orientacoes);
+        return new DenunciaResponse(total, Risco.deDenuncias(total), true, passo, orientacoes, criada.getId());
+    }
+
+    @Transactional(readOnly = true)
+    public List<DenunciaDetalhe> listar(Long usuarioId) {
+        return repo.findAllByCriadaPorOrderByCriadaEmDesc(usuarioId).stream().map(DenunciaService::detalhe).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public DenunciaDetalhe buscar(Long id, Long usuarioId) {
+        return detalhe(daPessoa(id, usuarioId));
+    }
+
+    @Transactional
+    public DenunciaDetalhe atualizar(Long id, Long usuarioId, String descricao, boolean jaFezPix) {
+        Denuncia denuncia = daPessoa(id, usuarioId);
+        denuncia.atualizar(limpar(descricao), jaFezPix);
+        return detalhe(denuncia);
+    }
+
+    @Transactional
+    public void excluir(Long id, Long usuarioId) {
+        repo.delete(daPessoa(id, usuarioId));
+    }
+
+    /** Alerta de outra pessoa responde igual a alerta inexistente (404), para nao revelar que ele existe. */
+    private Denuncia daPessoa(Long id, Long usuarioId) {
+        return repo.findByIdAndCriadaPor(id, usuarioId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Alerta não encontrado."));
+    }
+
+    private static DenunciaDetalhe detalhe(Denuncia d) {
+        return new DenunciaDetalhe(d.getId(), d.getDescricao(), d.isJaFezPix(), d.getCriadaEm());
+    }
+
+    private static String limpar(String descricao) {
+        return descricao == null || descricao.isBlank() ? null : descricao.trim();
     }
 }

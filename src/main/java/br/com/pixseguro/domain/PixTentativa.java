@@ -41,6 +41,13 @@ public class PixTentativa {
     @Column(name = "criada_em", nullable = false)
     private Instant criadaEm;
 
+    /** Dono da simulacao; ao apagar a conta, o banco apaga as simulacoes junto. */
+    @Column(name = "usuario_id")
+    private Long usuarioId;
+
+    @Column(length = 300)
+    private String observacao;
+
     protected PixTentativa() {}
 
     public PixTentativa(String id, String chaveHash, BigDecimal valor, Risco risco, int pontuacao,
@@ -55,6 +62,15 @@ public class PixTentativa {
         this.criadaEm = criadaEm;
     }
 
+    public PixTentativa(String id, String chaveHash, BigDecimal valor, Risco risco, int pontuacao,
+                        DecisaoPreflight decisao, String sinaisJson, Instant criadaEm, Long usuarioId) {
+        this(id, chaveHash, valor, risco, pontuacao, decisao, sinaisJson, criadaEm);
+        this.usuarioId = usuarioId;
+    }
+
+    public void anotar(String observacao) { this.observacao = observacao; }
+    public Long getUsuarioId() { return usuarioId; }
+    public String getObservacao() { return observacao; }
     public String getId() { return id; }
     public String getChaveHash() { return chaveHash; }
     public BigDecimal getValor() { return valor; }

@@ -40,7 +40,7 @@ public class PixPreflightService {
     }
 
     @Transactional
-    public PreflightPixResponse analisar(PreflightPixRequest req) {
+    public PreflightPixResponse analisar(PreflightPixRequest req, Long usuarioId) {
         List<SinalRisco> sinais = new ArrayList<>();
         int score = 0;
 
@@ -111,25 +111,53 @@ public class PixPreflightService {
             throw new IllegalStateException("Não foi possível registrar os sinais da simulação", e);
         }
         tentativas.save(new PixTentativa(id, hasher.hash(req.chave()), req.valor(), risco, score,
-                decisao, sinaisJson, agora));
+                decisao, sinaisJson, agora, usuarioId));
 
         String aviso = "Pré-análise sintética: nenhuma transferência foi iniciada ou bloqueada. "
                 + (req.mensagemSuspeita() != null && !iaDisponivel
                 ? "A camada de linguagem usou regras locais ou está configurada sem Gemini. " : "")
                 + "Denúncias locais são relatos não verificados; risco baixo não garante segurança.";
         return new PreflightPixResponse(id, risco, score, decisao, false, List.copyOf(sinais),
-                recomendacoes, agora, aviso);
+                recomendacoes, agora, aviso, null);
     }
 
     @Transactional(readOnly = true)
-    public PreflightPixResponse consultar(String id) {
-        PixTentativa tentativa = tentativas.findById(id)
+    public PreflightPixResponse consultar(String id, Long usuarioId) {
+        return paraResposta(daPessoa(id, usuarioId));
+    }
+
+    @Transactional(readOnly = true)
+    public List<PreflightPixResponse> listar(Long usuarioId) {
+        return tentativas.findAllByUsuarioIdOrderByCriadaEmDesc(usuarioId).stream()
+                .map(this::paraResposta).toList();
+    }
+
+    /** Atualiza a observacao (texto livre) de uma simulacao; texto vazio apaga a observacao. */
+    @Transactional
+    public PreflightPixResponse anotar(String id, Long usuarioId, String observacao) {
+        PixTentativa tentativa = daPessoa(id, usuarioId);
+        tentativa.anotar(observacao == null || observacao.isBlank() ? null : observacao.trim());
+        return paraResposta(tentativa);
+    }
+
+    @Transactional
+    public void excluir(String id, Long usuarioId) {
+        tentativas.delete(daPessoa(id, usuarioId));
+    }
+
+    /** Simulacao de outra pessoa responde igual a simulacao inexistente (404). */
+    private PixTentativa daPessoa(String id, Long usuarioId) {
+        return tentativas.findByIdAndUsuarioId(id, usuarioId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Tentativa simulada não encontrada"));
+    }
+
+    private PreflightPixResponse paraResposta(PixTentativa tentativa) {
         try {
             List<SinalRisco> sinais = mapper.readValue(tentativa.getSinaisJson(), new TypeReference<>() {});
             return new PreflightPixResponse(tentativa.getId(), tentativa.getRisco(), tentativa.getPontuacao(),
                     tentativa.getDecisao(), false, sinais, recomendacoes(tentativa.getDecisao()),
-                    tentativa.getCriadaEm(), "Registro da simulação. Nenhuma transferência foi executada.");
+                    tentativa.getCriadaEm(), "Registro da simulação. Nenhuma transferência foi executada.",
+                    tentativa.getObservacao());
         } catch (Exception e) {
             throw new IllegalStateException("Não foi possível ler o registro da simulação", e);
         }
