@@ -1,0 +1,41 @@
+# Sobe o MySQL e a aplicacao juntos:  docker compose up --build
+# Depois abra http://localhost:8080
+# Variaveis opcionais (crie um arquivo .env ao lado deste, ele ja esta no .gitignore):
+#   GEMINI_API_KEY=...   JWT_SECRET=uma-frase-longa-com-32-ou-mais-caracteres
+#   MYSQL_PASSWORD=...   MYSQL_ROOT_PASSWORD=...
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: pixseguro
+      MYSQL_USER: pixseguro
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-pixseguro_dev}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_dev}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "3306:3306"          # para conectar o MySQL Workbench em localhost:3306
+    volumes:
+      - mysql-dados:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root_dev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/pixseguro?useUnicode=true&characterEncoding=UTF-8&connectionTimeZone=UTC&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: pixseguro
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-pixseguro_dev}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      JWT_SECRET: ${JWT_SECRET:-}
+
+volumes:
+  mysql-dados:
