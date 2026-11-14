@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pix Seguro — Sentinela Pix</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="topo__interno">
+      <div class="marca">
+        <span class="marca__icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span class="marca__nome">Pix Seguro</span>
+      </div>
+      <div class="topo__acoes">
+        <span class="topo__usuario" id="sessao-nome" hidden></span>
+        <button type="button" class="topo__link topo__botao" id="sair" hidden>Sair</button>
+        <a class="topo__link" href="/swagger-ui.html">Documentação da API</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pagina" id="conteudo" tabindex="-1">
+    <p id="status" class="sr-only" role="status"></p>
+    <!-- Entrar / criar conta (aparece quando não há sessão) -->
+    <div id="area-auth" hidden>
+      <section class="intro">
+        <h1 id="auth-titulo">Entre para analisar</h1>
+        <p id="auth-sub">Use seu e-mail e senha. Assim seus alertas e simulações ficam só seus.</p>
+      </section>
+      <section class="cartao" aria-labelledby="auth-titulo">
+        <form class="painel form" id="form-auth" novalidate>
+          <div class="campo" id="campo-nome" hidden>
+            <label for="auth-nome" class="rotulo">Nome</label>
+            <input type="text" id="auth-nome" autocomplete="name" maxlength="120">
+          </div>
+          <div class="campo">
+            <label for="auth-email" class="rotulo">E-mail</label>
+            <input type="email" id="auth-email" autocomplete="email" maxlength="254" required>
+          </div>
+          <div class="campo">
+            <label for="auth-senha" class="rotulo">Senha</label>
+            <input type="password" id="auth-senha" autocomplete="current-password" maxlength="72" required aria-describedby="auth-senha-ajuda">
+            <p class="zona__ajuda" id="auth-senha-ajuda" hidden>De 8 a 72 caracteres.</p>
+          </div>
+          <div id="auth-erro" class="erro" role="alert" hidden></div>
+          <button type="submit" class="botao" id="auth-enviar">Entrar</button>
+          <p class="auth__troca"><span id="auth-troca-texto">Ainda não tem conta?</span>
+            <button type="button" class="link" id="auth-troca">Criar conta</button></p>
+        </form>
+      </section>
+    </div>
+
+    <div id="area-app" hidden>
+    <section class="intro">
+      <h1>Esta mensagem parece golpe?</h1>
+      <p>Antes de fazer um Pix, mostre a conversa. A IA procura sinais comuns de golpe e explica o que encontrou.</p>
+    </section>
+
+    <section class="cartao" aria-labelledby="titulo-analise">
+      <h2 id="titulo-analise" class="sr-only">Analisar uma conversa</h2>
+
+      <div class="abas" role="tablist" aria-label="Forma de enviar a conversa">
+        <button class="aba" role="tab" id="aba-print" aria-controls="painel-print" aria-selected="true" data-aba="print">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg>
+          Enviar print
+        </button>
+        <button class="aba" role="tab" id="aba-texto" aria-controls="painel-texto" aria-selected="false" data-aba="texto" tabindex="-1">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          Colar texto
+        </button>
+      </div>
+
+      <!-- Painel: print -->
+      <div class="painel" id="painel-print" role="tabpanel" aria-labelledby="aba-print">
+        <div class="zona" id="zona">
+          <input type="file" id="arquivo" accept="image/png,image/jpeg,image/webp" hidden>
+          <div class="zona__vazia" id="zona-vazia">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+            <p class="zona__titulo">Arraste o print aqui</p>
+            <button type="button" class="botao botao--sec" id="escolher" aria-describedby="zona-ajuda">Escolher imagem</button>
+            <p class="zona__ajuda" id="zona-ajuda">Também dá para colar com Ctrl+V. PNG, JPEG ou WEBP, até 5 MB.</p>
+          </div>
+          <div class="zona__previa" id="zona-previa" hidden>
+            <img id="previa" alt="">
+            <div class="zona__info">
+              <strong id="previa-nome"></strong>
+              <span id="previa-tamanho"></span>
+              <button type="button" class="link" id="remover">Trocar imagem</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="privacidade">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+          Sua imagem é lida pela IA e descartada em seguida. Não é guardada em banco, nem em arquivo.
+        </p>
+
+        <button class="botao" id="analisar-print" disabled>Analisar print</button>
+      </div>
+
+      <!-- Painel: texto -->
+      <div class="painel" id="painel-texto" role="tabpanel" aria-labelledby="aba-texto" hidden>
+        <label for="texto" class="rotulo">Cole a mensagem suspeita</label>
+        <textarea id="texto" rows="6" maxlength="2000" aria-describedby="contador-texto" placeholder="Ex.: Oi mãe, mudei de número. Preciso de um Pix urgente…"></textarea>
+        <p class="contador" id="contador-texto"><span id="contador">0</span> de 2000 caracteres</p>
+        <button class="botao" id="analisar-texto" disabled>Analisar texto</button>
+      </div>
+    </section>
+
+    <div id="resultado"></div>
+    </div>
+
+    <p class="rodape">Projeto acadêmico (A3 — Sistemas Distribuídos). Simulação: não inicia nem bloqueia Pix reais. A IA pode errar; confirme sempre por outro canal.</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
