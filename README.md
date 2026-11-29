@@ -91,7 +91,7 @@ Um deploy padrão no Render não cria banco persistente por si só; aponte `SPRI
 mvn clean test
 ```
 
-68 testes automatizados (JUnit 5 + Spring Boot Test), com H2 em memória, incluindo login/JWT, CRUD de usuários, alertas e transações, posse dos dados e erros da API. A análise de print é testada com um Gemini falso, sem gastar cota. Detalhes, roteiro manual e auditoria da interface em [`docs/TESTES.md`](docs/TESTES.md).
+68 testes automatizados (JUnit 5 + Spring Boot Test), com H2 em memória por padrão (se `SPRING_PROFILES_ACTIVE=mysql` estiver exportada no terminal, rodam no MySQL; veja `docs/TESTES.md`), incluindo login/JWT, CRUD de usuários, alertas e transações, posse dos dados e erros da API. A análise de print é testada com um Gemini falso, sem gastar cota. Detalhes, roteiro manual e auditoria da interface em [`docs/TESTES.md`](docs/TESTES.md).
 
 ## Publicar na nuvem
 
@@ -110,3 +110,7 @@ Passo a passo para o Render (Docker): [`docs/DEPLOY-RENDER.md`](docs/DEPLOY-REND
 ## Limites
 
 O print enviado pode conter dados de terceiros: use apenas conversas suas e, na demonstração, os exemplos fictícios. A leitura depende de um serviço externo (Gemini) e pode errar. A reputação é local e baseada em relatos não verificados. A API exige login (JWT) e limita tentativas por IP, mas não há moderação de denúncias nem recuperação de senha; não a use para coletar relatos reais. O limitador é em memória (vale por instância). H2 é volátil, SHA-256 simples não é segredo, e nenhum dado de tentativa deve ser interpretado como evidência bancária oficial.
+
+## Front-end (Angular + TypeScript)
+
+A interface fica em `frontend/` (Angular, componentes standalone, rotas com hash). O `Dockerfile` compila o Angular e copia o resultado para `src/main/resources/static` antes de empacotar o Spring, então o deploy continua sendo um único serviço. Para desenvolver: `cd frontend && npm ci && npm start` (com a API em `localhost:8080`). Detalhes em `frontend/README.md`. A interface antiga em HTML/JS puro permanece em `src/main/resources/static` apenas para os testes automáticos e como reserva.
