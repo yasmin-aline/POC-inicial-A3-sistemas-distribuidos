@@ -5,6 +5,14 @@ import { AuthService } from './auth.service';
 
 export type Risco = 'ALTO' | 'MEDIO' | 'BAIXO';
 
+export interface Fonte {
+  id: string;
+  titulo: string;
+  fonte: string;
+  url: string;
+  oficial: boolean;
+}
+
 export interface Analise {
   risco: Risco;
   pontuacao?: number;
@@ -13,6 +21,7 @@ export interface Analise {
   proximoPasso?: string;
   textoExtraido?: string;
   aviso?: string;
+  fontes?: Fonte[];
 }
 
 export interface ErroAnalise {

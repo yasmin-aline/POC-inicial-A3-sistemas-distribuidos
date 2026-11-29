@@ -1,0 +1,232 @@
+[
+  {
+    "id": "med-o-que-e",
+    "titulo": "O que é o MED",
+    "categoria": "med",
+    "texto": "O Mecanismo Especial de Devolução (MED) é o conjunto de regras e procedimentos do Pix que permite devolver recursos quando há fundada suspeita de fraude, o que inclui golpes, crimes e coerção, ou quando houve falha operacional. A devolução depende de a fraude ser analisada e confirmada pelas instituições envolvidas.",
+    "fonte": "Banco Central do Brasil — Guia do MED (versão 4.1)",
+    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/Guia_MED-versao-4-1.pdf",
+    "oficial": true,
+    "palavras": "med devolucao devolver golpe fraude coercao contestar contestacao banco pix"
+  },
+  {
+    "id": "med-prazo-80-dias",
+    "titulo": "Prazo de 80 dias para contestar",
+    "categoria": "med",
+    "texto": "A pessoa que pagou tem 80 dias, contados da data da transação original, para contestar um Pix pelo MED. Transações com mais de 80 dias não podem ser contestadas por esse mecanismo, e o aplicativo deve avisar quando for o caso.",
+    "fonte": "Banco Central do Brasil — Guia do MED (versão 4.1)",
+    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/Guia_MED-versao-4-1.pdf",
+    "oficial": true,
+    "palavras": "prazo 80 dias limite contestar vencido data transacao"
+  },
+  {
+    "id": "med-autoatendimento",
+    "titulo": "Contestar pelo aplicativo do banco",
+    "categoria": "med",
+    "texto": "As instituições devem oferecer, dentro da área Pix do aplicativo, o autoatendimento do MED: a pessoa física contesta a transação em caso de golpe, fraude ou crime sem precisar de atendimento humano. Ao registrar a contestação o sistema gera um número de protocolo e abre imediatamente a recuperação de valores. O andamento pode ser acompanhado no próprio aplicativo.",
+    "fonte": "Banco Central do Brasil — Guia do MED (versão 4.1)",
+    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/Guia_MED-versao-4-1.pdf",
+    "oficial": true,
+    "palavras": "botao contestar contestacao aplicativo app autoatendimento protocolo acompanhar extrato comprovante"
+  },
+  {
+    "id": "med-bloqueio-cautelar",
+    "titulo": "Bloqueio cautelar de até 72 horas",
+    "categoria": "med",
+    "texto": "Quando há suspeita de fraude, a instituição de quem recebeu o Pix pode bloquear cautelarmente o valor por até 72 horas, para fazer uma análise mais detalhada do caso.",
+    "fonte": "Banco Central do Brasil — Guia do MED (versão 4.1)",
+    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/Guia_MED-versao-4-1.pdf",
+    "oficial": true,
+    "palavras": "bloqueio cautelar 72 horas suspeita analise bloquear valor"
+  },
+  {
+    "id": "med-prazos",
+    "titulo": "Prazos de análise e de devolução",
+    "categoria": "med",
+    "texto": "Depois que a contestação é aberta, a instituição de quem recebeu o Pix tem 7 dias corridos para analisar. Se a fraude for confirmada, a devolução é iniciada em até 72 horas após o fim da análise, e cada instituição da cadeia tem 6 horas para efetivá-la em 99% dos casos. O tempo total depende de quantas instituições estiverem envolvidas.",
+    "fonte": "Banco Central do Brasil — Guia do MED (versão 4.1)",
+    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/Guia_MED-versao-4-1.pdf",
+    "oficial": true,
+    "palavras": "prazo analise sete dias devolucao 72 horas seis horas quanto tempo demora devolver"
+  },
+  {
+    "id": "med-rastreamento",
+    "titulo": "Rastreamento do dinheiro entre contas (MED 2.0)",
+    "categoria": "med",
+    "texto": "No MED 2.0, a recuperação de valores permite rastrear e bloquear o dinheiro não só na conta que recebeu o Pix, mas também nas contas para as quais ele foi transferido depois. As instituições seguintes debitam seus clientes e devolvem os valores por Pix com finalidade própria de recuperação (IPRT).",
+    "fonte": "Banco Central do Brasil — Guia do MED (versão 4.1)",
+    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/Guia_MED-versao-4-1.pdf",
+    "oficial": true,
+    "palavras": "rastreamento rastrear camadas contas laranja transferido dividido varias contas recuperacao valores"
+  },
+  {
+    "id": "med-sem-saldo",
+    "titulo": "A devolução depende de haver saldo",
+    "categoria": "med",
+    "texto": "A instituição de quem recebeu bloqueia o saldo disponível, mesmo que seja menor que o valor do Pix, e pode fazer novos bloqueios parciais se entrarem outros créditos. Se não houver saldo, a solicitação de devolução é rejeitada. A conta pode ser monitorada por até 90 dias da transação original e a instituição não é obrigada a devolver com recursos próprios. Por isso a recuperação não é garantida, e contestar logo aumenta a chance de ainda haver dinheiro para bloquear.",
+    "fonte": "Banco Central do Brasil — Guia do MED (versão 4.1)",
+    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/Guia_MED-versao-4-1.pdf",
+    "oficial": true,
+    "palavras": "saldo sem saldo parcial garantia garantido rapido logo imediatamente dinheiro acabou sacou"
+  },
+  {
+    "id": "med-nao-coberto",
+    "titulo": "O que o MED não cobre",
+    "categoria": "med",
+    "texto": "O MED não cobre desacordos comerciais (produto entregue com atraso, diferente do anunciado ou fora do esperado), que devem ser resolvidos com o vendedor ou na Justiça. Também não cobre valores enviados a terceiro de boa-fé, erros da própria pessoa que pagou (destinatário errado, Pix repetido, desistência) nem denúncias de fraude que não se confirmem.",
+    "fonte": "Banco Central do Brasil — Guia do MED (versão 4.1)",
+    "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Regulamento_Pix/versoes_futuras/Guia_MED-versao-4-1.pdf",
+    "oficial": true,
+    "palavras": "nao cobre excecao erro proprio destinatario errado desacordo comercial produto atraso arrependimento"
+  },
+  {
+    "id": "med-vigencia",
+    "titulo": "MED 2.0 obrigatório desde 2 de fevereiro de 2026",
+    "categoria": "med",
+    "texto": "O MED 2.0 (Resolução BCB nº 493/2025) passou a valer para todas as instituições que oferecem Pix em 2 de fevereiro de 2026, e o botão de contestação no aplicativo é obrigatório.",
+    "fonte": "Forbes Brasil e InfoMoney (matérias sobre a norma do Banco Central)",
+    "url": "https://forbes.com.br/forbes-money/2026/02/med-2-0-do-bc-entra-em-vigor-e-permite-bloqueio-de-pix-fraudulento-entenda-regras/",
+    "oficial": false,
+    "palavras": "med 2.0 vigencia resolucao 493 fevereiro 2026 obrigatorio todas instituicoes"
+  },
+  {
+    "id": "pix-instantaneo",
+    "titulo": "Pix é instantâneo e, em regra, irreversível",
+    "categoria": "med",
+    "texto": "O Pix é um pagamento instantâneo e, em regra, irreversível: quem paga não consegue cancelar sozinho. A devolução pelo MED só se aplica a casos de fraude devidamente comprovada, por isso o ideal é conferir tudo antes de pagar.",
+    "fonte": "Money Times (informação do Banco Central)",
+    "url": "https://www.moneytimes.com.br/pix-agora-e-rastreado-nova-ferramenta-obrigatoria-passa-a-valer-hoje-e-segue-o-caminho-do-dinheiro-otrp/",
+    "oficial": false,
+    "palavras": "pix instantaneo irreversivel cancelar desfazer antes de pagar prevenir"
+  },
+  {
+    "id": "prova-bo",
+    "titulo": "Registrar boletim de ocorrência",
+    "categoria": "prova",
+    "texto": "O Banco Central recomenda registrar um boletim de ocorrência (B.O.) e reunir o máximo de provas. O B.O. pode ser feito na delegacia ou pela delegacia virtual do seu estado, e vale anexar os prints da conversa.",
+    "fonte": "Banco Central do Brasil — FAQ “Vítima fez um Pix e caiu em um golpe”",
+    "url": "https://www.bcb.gov.br/meubc/faqs/p/vitima-fez-um-pix-e-caiu-em-um-golpe",
+    "oficial": true,
+    "palavras": "boletim ocorrencia bo delegacia policia delegacia virtual registrar denuncia provas"
+  },
+  {
+    "id": "prova-prints",
+    "titulo": "Guardar prints e provas",
+    "categoria": "prova",
+    "texto": "Guarde os prints da conversa inteira, com data, hora e o número ou perfil de quem pediu o dinheiro, além do comprovante do Pix, do anúncio ou do boleto. Não apague a conversa. Essas provas ajudam o banco a analisar a contestação e o B.O.",
+    "fonte": "Banco Central do Brasil — FAQ “Vítima fez um Pix e caiu em um golpe”",
+    "url": "https://www.bcb.gov.br/meubc/faqs/p/vitima-fez-um-pix-e-caiu-em-um-golpe",
+    "oficial": true,
+    "palavras": "provas prints capturas conversa whatsapp anuncio comprovante guardar nao apagar evidencias"
+  },
+  {
+    "id": "prova-comprovante",
+    "titulo": "Comprovante do Pix e identificador da transação",
+    "categoria": "prova",
+    "texto": "O comprovante do Pix traz um código de identificação da transação (ID da transação, também chamado de E2E). Anote esse código e o nome e a instituição de quem recebeu: são os dados que o banco usa para localizar o pagamento e pedir o bloqueio.",
+    "fonte": "Sentinela Pix — critérios de análise (tipologias comuns de golpe)",
+    "url": "",
+    "oficial": false,
+    "palavras": "comprovante id transacao e2e identificador codigo recebedor nome instituicao chave"
+  },
+  {
+    "id": "protecao-contas",
+    "titulo": "Proteger suas contas se passou dados",
+    "categoria": "protecao",
+    "texto": "Se você informou senha, código de verificação, dados do cartão ou instalou algum aplicativo a pedido do golpista, troque as senhas, encerre as sessões abertas, bloqueie o cartão e avise o banco logo. Ative a verificação em duas etapas nas contas importantes.",
+    "fonte": "Sentinela Pix — critérios de análise (tipologias comuns de golpe)",
+    "url": "",
+    "oficial": false,
+    "palavras": "senha codigo token cartao instalou aplicativo acesso remoto trocar senhas bloquear cartao verificacao duas etapas dados"
+  },
+  {
+    "id": "protecao-nao-pague-para-recuperar",
+    "titulo": "Desconfie de quem cobra para recuperar o dinheiro",
+    "categoria": "protecao",
+    "texto": "Depois de um golpe, é comum aparecerem falsos advogados, falsos agentes e falsos atendentes oferecendo recuperar o dinheiro mediante taxa ou Pix adiantado. O caminho oficial é a contestação no aplicativo do seu banco: desconfie de quem pede pagamento para liberar uma devolução.",
+    "fonte": "Sentinela Pix — critérios de análise (tipologias comuns de golpe)",
+    "url": "",
+    "oficial": false,
+    "palavras": "recuperar dinheiro taxa adiantado falso advogado golpe da recuperacao liberar devolucao"
+  },
+  {
+    "id": "protecao-canal-oficial",
+    "titulo": "Use só os canais oficiais do banco",
+    "categoria": "protecao",
+    "texto": "Fale com o banco pelo aplicativo ou pelo telefone que está no verso do cartão ou no site oficial. Nunca use um número, link ou aplicativo passado na conversa com o golpista, nem ligue de volta para quem te ligou.",
+    "fonte": "Sentinela Pix — critérios de análise (tipologias comuns de golpe)",
+    "url": "",
+    "oficial": false,
+    "palavras": "canal oficial telefone verso cartao site oficial ligar de volta central atendimento"
+  },
+  {
+    "id": "golpe-falso-parente",
+    "titulo": "Golpe do falso parente ou amigo",
+    "categoria": "golpe",
+    "texto": "O criminoso se passa por filho, mãe, amigo ou outra pessoa próxima, diz que trocou de número ou que o celular quebrou e pede um Pix com urgência, evitando ligações e áudios. Antes de pagar, ligue para a pessoa em um número que você já conhecia ou fale pessoalmente.",
+    "fonte": "Sentinela Pix — critérios de análise (tipologias comuns de golpe)",
+    "url": "",
+    "oficial": false,
+    "palavras": "falso parente mudei de numero numero novo celular quebrou filho filha mae pai amigo urgente emprestimo nao liga whatsapp foto perfil"
+  },
+  {
+    "id": "golpe-falsa-central",
+    "titulo": "Golpe da falsa central do banco",
+    "categoria": "golpe",
+    "texto": "Alguém liga ou manda mensagem dizendo ser do banco, afirma que a conta foi invadida e pede para transferir o dinheiro para uma conta segura, informar um código ou instalar um aplicativo. Banco não pede senha, código nem transferência para proteger a conta. Desligue e ligue você mesmo para o número oficial.",
+    "fonte": "Sentinela Pix — critérios de análise (tipologias comuns de golpe)",
+    "url": "",
+    "oficial": false,
+    "palavras": "falsa central banco atendente conta invadida conta segura codigo token transferir aplicativo acesso remoto ligacao funcionario"
+  },
+  {
+    "id": "golpe-boleto-falso",
+    "titulo": "Boleto ou cobrança adulterada",
+    "categoria": "golpe",
+    "texto": "O golpista envia um boleto, QR Code ou chave Pix que parece de uma empresa conhecida, mas o beneficiário é outra pessoa ou o valor foi alterado. Confira o nome do beneficiário e o valor no aplicativo antes de confirmar, e desconfie de cobranças inesperadas com prazo curto.",
+    "fonte": "Sentinela Pix — critérios de análise (tipologias comuns de golpe)",
+    "url": "",
+    "oficial": false,
+    "palavras": "boleto qr code cobranca adulterado beneficiario nome valor empresa fatura vence hoje chave diferente"
+  },
+  {
+    "id": "golpe-loja-falsa",
+    "titulo": "Loja falsa ou anúncio com preço muito baixo",
+    "categoria": "golpe",
+    "texto": "Anúncios com preço bem abaixo do mercado, que só aceitam Pix e pressionam por pagamento imediato, costumam ser golpe. Confira se o vendedor e a loja existem, procure reclamações e prefira meios de pagamento com proteção para o comprador.",
+    "fonte": "Sentinela Pix — critérios de análise (tipologias comuns de golpe)",
+    "url": "",
+    "oficial": false,
+    "palavras": "loja falsa anuncio preco baixo marketplace vendedor produto entrega so pix promocao oferta site falso"
+  },
+  {
+    "id": "golpe-link-phishing",
+    "titulo": "Link falso, prêmio e cadastro a atualizar",
+    "categoria": "golpe",
+    "texto": "Mensagens com link para regularizar o CPF, receber um prêmio, liberar um valor ou atualizar o cadastro levam a páginas falsas que roubam dados. Não clique em links recebidos por mensagem e entre no serviço digitando o endereço oficial ou pelo aplicativo.",
+    "fonte": "Sentinela Pix — critérios de análise (tipologias comuns de golpe)",
+    "url": "",
+    "oficial": false,
+    "palavras": "link phishing premio sorteio ganhou cpf irregular regularizar atualizar cadastro clique pagina falsa sms"
+  },
+  {
+    "id": "golpe-investimento",
+    "titulo": "Promessa de investimento com lucro garantido",
+    "categoria": "golpe",
+    "texto": "Promessas de lucro alto e garantido, de dobrar o dinheiro ou de renda extra fácil, com pagamento por Pix para uma pessoa física, são sinais clássicos de golpe. Nenhum investimento sério garante retorno.",
+    "fonte": "Sentinela Pix — critérios de análise (tipologias comuns de golpe)",
+    "url": "",
+    "oficial": false,
+    "palavras": "investimento lucro garantido renda extra dobrar dinheiro criptomoeda rendimento grupo pagamento antecipado tarefa"
+  },
+  {
+    "id": "juridico-enquadramento",
+    "titulo": "Quem define o enquadramento do crime",
+    "categoria": "juridico",
+    "texto": "Golpes por Pix costumam ser tratados como estelionato (art. 171 do Código Penal), inclusive a fraude cometida por meios eletrônicos. Quem faz o enquadramento é a autoridade policial e a Justiça: o Sentinela Pix descreve os fatos e os indícios, mas não classifica o crime nem dá parecer jurídico.",
+    "fonte": "Código Penal, art. 171",
+    "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
+    "oficial": true,
+    "palavras": "crime estelionato artigo 171 codigo penal fraude eletronica enquadramento juridico falsidade ideologica advogado"
+  }
+]

@@ -24,14 +24,18 @@ public final class Dtos {
 
     public record AnaliseMensagemRequest(@NotBlank @Size(max = 2000) String texto) {}
 
+    /** Fonte consultada na base de conhecimento (url vazia quando não há link). */
+    public record FonteDto(String id, String titulo, String fonte, String url, boolean oficial) {}
+
     public record AnaliseMensagemResponse(boolean iaDisponivel, String motor, Risco risco, Integer pontuacao,
                                           List<String> sinais, String dica, ProximoPasso proximoPasso,
-                                          String aviso) {}
+                                          String aviso, List<FonteDto> fontes) {}
 
     /** {@code imagemArmazenada} é sempre false: o print é processado em memória e descartado. */
     public record AnaliseImagemResponse(boolean iaDisponivel, String motor, String textoExtraido, Risco risco,
                                         Integer pontuacao, List<String> sinais, String dica,
-                                        ProximoPasso proximoPasso, boolean imagemArmazenada, String aviso) {}
+                                        ProximoPasso proximoPasso, boolean imagemArmazenada, String aviso,
+                                        List<FonteDto> fontes) {}
 
     public record Pergunta(int id, String texto) {}
 

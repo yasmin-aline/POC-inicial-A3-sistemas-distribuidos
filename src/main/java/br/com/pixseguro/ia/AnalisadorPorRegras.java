@@ -68,7 +68,7 @@ public class AnalisadorPorRegras {
             case MEDIO -> "Desconfie. Confirme por outro canal antes de pagar e confira o nome do recebedor.";
             case BAIXO -> "Não encontramos sinais comuns de golpe, mas confira o nome do recebedor antes de confirmar.";
         };
-        return new ResultadoAnalise(risco, pontos, sinais, dica, MOTOR);
+        return new ResultadoAnalise(risco, pontos, sinais, dica, MOTOR, List.of());
     }
 
     static String normalizar(String texto) {

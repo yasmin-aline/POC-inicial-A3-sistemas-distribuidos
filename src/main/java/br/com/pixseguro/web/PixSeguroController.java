@@ -6,6 +6,8 @@ import br.com.pixseguro.service.AutodiagnosticoService;
 import br.com.pixseguro.service.CenarioPixDemoService;
 import br.com.pixseguro.service.ChaveService;
 import br.com.pixseguro.service.DecisaoService;
+import br.com.pixseguro.service.DossieService;
+import br.com.pixseguro.web.DossieDtos.DossieResponse;
 import br.com.pixseguro.service.DenunciaService;
 import br.com.pixseguro.service.PixPreflightService;
 import br.com.pixseguro.web.Dtos.AnaliseImagemResponse;
@@ -35,6 +37,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
@@ -52,12 +55,13 @@ public class PixSeguroController {
     private final DenunciaService denunciaService;
     private final PixPreflightService preflightService;
     private final CenarioPixDemoService cenarioService;
+    private final DossieService dossieService;
 
     public PixSeguroController(ChaveService chaveService, AnaliseMensagemService analiseService,
                                AnaliseImagemService analiseImagemService,
                                AutodiagnosticoService autodiagnosticoService, DecisaoService decisaoService,
                                DenunciaService denunciaService, PixPreflightService preflightService,
-                               CenarioPixDemoService cenarioService) {
+                               CenarioPixDemoService cenarioService, DossieService dossieService) {
         this.chaveService = chaveService;
         this.analiseService = analiseService;
         this.analiseImagemService = analiseImagemService;
@@ -66,6 +70,7 @@ public class PixSeguroController {
         this.denunciaService = denunciaService;
         this.preflightService = preflightService;
         this.cenarioService = cenarioService;
+        this.dossieService = dossieService;
     }
 
     @PostMapping("/chaves/consulta")
@@ -82,6 +87,15 @@ public class PixSeguroController {
     @PostMapping(value = "/mensagens/analise-imagem", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public AnaliseImagemResponse analisarImagem(@RequestPart("imagem") MultipartFile imagem) {
         return analiseImagemService.analisar(imagem);
+    }
+
+    @Operation(summary = "Monta o dossiê para contestar um Pix de golpe (MED). De 1 a 3 prints; nada é armazenado.")
+    @PostMapping(value = "/dossie", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public DossieResponse montarDossie(
+            @RequestPart(value = "imagens", required = false) List<MultipartFile> imagens,
+            @RequestParam(value = "dataDoPix", required = false) String dataDoPix,
+            @RequestParam(value = "valor", required = false) String valor) {
+        return dossieService.montar(imagens, dataDoPix, valor);
     }
 
     @GetMapping("/autodiagnostico/perguntas")

@@ -9,11 +9,17 @@ const exigeLogin: CanActivateFn = () => {
 
 const soVisitante: CanActivateFn = () => {
   const auth = inject(AuthService);
-  return auth.logado() ? inject(Router).createUrlTree(['/analisar']) : true;
+  return auth.logado() ? inject(Router).createUrlTree(['/']) : true;
 };
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'analisar' },
+  {
+    path: '',
+    pathMatch: 'full',
+    title: 'Sentinela Pix',
+    canActivate: [exigeLogin],
+    loadComponent: () => import('./pages/inicio').then((m) => m.Inicio),
+  },
   {
     path: 'entrar',
     title: 'Entrar — Sentinela Pix',
@@ -22,7 +28,7 @@ export const routes: Routes = [
   },
   {
     path: 'analisar',
-    title: 'Analisar mensagem — Sentinela Pix',
+    title: 'Vou pagar — Sentinela Pix',
     canActivate: [exigeLogin],
     loadComponent: () => import('./pages/analisar').then((m) => m.Analisar),
   },
@@ -38,5 +44,5 @@ export const routes: Routes = [
     canActivate: [exigeLogin],
     loadComponent: () => import('./pages/dossie').then((m) => m.Dossie),
   },
-  { path: '**', redirectTo: 'analisar' },
+  { path: '**', redirectTo: '' },
 ];

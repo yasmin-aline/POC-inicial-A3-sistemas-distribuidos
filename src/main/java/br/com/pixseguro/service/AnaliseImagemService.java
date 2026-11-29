@@ -5,6 +5,7 @@ import br.com.pixseguro.ia.AnalisadorGemini;
 import br.com.pixseguro.ia.IaIndisponivelException;
 import br.com.pixseguro.ia.ResultadoAnalise;
 import br.com.pixseguro.ia.ResultadoImagem;
+import br.com.pixseguro.rag.BaseConhecimento;
 import br.com.pixseguro.web.Dtos.AnaliseImagemResponse;
 import java.io.IOException;
 import org.springframework.beans.factory.annotation.Value;
@@ -25,11 +26,13 @@ public class AnaliseImagemService {
     public static final long TAMANHO_MAXIMO_BYTES = 5L * 1024 * 1024;
 
     private final AnalisadorGemini gemini;
+    private final BaseConhecimento base;
     private final boolean simularIndisponivel;
 
-    public AnaliseImagemService(AnalisadorGemini gemini,
+    public AnaliseImagemService(AnalisadorGemini gemini, BaseConhecimento base,
                                 @Value("${pixseguro.ia.simular-indisponivel:false}") boolean simularIndisponivel) {
         this.gemini = gemini;
+        this.base = base;
         this.simularIndisponivel = simularIndisponivel;
     }
 
@@ -67,7 +70,9 @@ public class AnaliseImagemService {
         return new AnaliseImagemResponse(true, a.motor(), leitura.textoExtraido(), a.risco(), a.pontuacao(),
                 a.sinais(), a.dica(), ProximoPasso.paraRisco(a.risco()), false,
                 "Análise feita por IA a partir do print; pode errar. Ausência de sinais não prova que o pagamento é seguro. "
-                        + "A imagem foi processada em memória e não foi armazenada.");
+                        + "A imagem foi processada em memória e não foi armazenada.",
+                a.fontes().stream().map(base::porId).filter(java.util.Objects::nonNull)
+                        .map(AnaliseMensagemService::paraDto).toList());
     }
 
     /** A IA respondeu, mas a imagem não é uma conversa que dê para analisar. */

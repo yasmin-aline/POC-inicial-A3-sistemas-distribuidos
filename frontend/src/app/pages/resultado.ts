@@ -76,6 +76,19 @@ const NIVEIS: { id: Risco; rotulo: string }[] = [
           </div>
         </div>
 
+        @if (r.fontes?.length) {
+          <section aria-labelledby="t-fontes">
+            <h2 id="t-fontes" style="font-size:22px">Fontes consultadas</h2>
+            <ul class="dados">
+              @for (f of r.fontes; track f.id) {
+                <li><span>
+                  @if (f.url) { <a [href]="f.url" target="_blank" rel="noopener noreferrer">{{ f.titulo }}</a> } @else { {{ f.titulo }} }
+                  <span class="suave"> · {{ f.fonte }}</span></span></li>
+              }
+            </ul>
+          </section>
+        }
+
         <section class="proximo" aria-labelledby="t-prox">
           <div>
             <h2 id="t-prox">O que fazer agora</h2>

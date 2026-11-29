@@ -131,7 +131,7 @@ export class Entrar {
       else await this.auth.entrar(email, senha);
       this.senha.set('');
       this.anuncio.dizer('Você entrou na conta.');
-      await this.router.navigate(['/analisar']);
+      await this.router.navigate(['/']);
     } catch (e) {
       const { status, detalhe } = AuthService.erroHttp(e);
       this.erro.set(mensagemDeErroAuth(status, detalhe));

@@ -28,7 +28,7 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addInterceptor(new LimiteRequisicoesInterceptor(
                         new LimitadorDeRequisicoes(limiteImagem, UM_MINUTO_MS, System::currentTimeMillis),
                         "Muitas análises seguidas. Aguarde um minuto e tente de novo."))
-                .addPathPatterns("/api/mensagens/analise-imagem");
+                .addPathPatterns("/api/mensagens/analise-imagem", "/api/dossie");
         registry.addInterceptor(new LimiteRequisicoesInterceptor(
                         new LimitadorDeRequisicoes(limiteAuth, UM_MINUTO_MS, System::currentTimeMillis),
                         "Muitas tentativas seguidas. Aguarde um minuto e tente de novo."))

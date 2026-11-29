@@ -114,3 +114,7 @@ O print enviado pode conter dados de terceiros: use apenas conversas suas e, na 
 ## Front-end (Angular + TypeScript)
 
 A interface fica em `frontend/` (Angular, componentes standalone, rotas com hash). O `Dockerfile` compila o Angular e copia o resultado para `src/main/resources/static` antes de empacotar o Spring, então o deploy continua sendo um único serviço. Para desenvolver: `cd frontend && npm ci && npm start` (com a API em `localhost:8080`). Detalhes em `frontend/README.md`. A interface antiga em HTML/JS puro permanece em `src/main/resources/static` apenas para os testes automáticos e como reserva.
+
+## IA com base de conhecimento (RAG) e dossiê pós-golpe
+
+O app cobre o antes e o depois do golpe: a análise de conversa cita fontes de uma base de conhecimento (Guia do MED do Banco Central e tipologias de golpe), e a tela "Caí no golpe" lê os prints e monta o dossiê para contestar o Pix (MED), com prazo de 80 dias calculado pelo servidor. Detalhes em `docs/RAG-E-DOSSIE.md`.

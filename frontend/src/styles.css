@@ -139,3 +139,38 @@ mark sup { font: 500 12px var(--mono); margin-left: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media (forced-colors: active) { .escala div.on, mark { forced-color-adjust: none; } mark { border-bottom: 2px solid; } }
+
+/* início: os dois momentos */
+.momentos { display: flex; flex-wrap: wrap; gap: 24px; }
+.momento { flex: 1 1 380px; min-width: 0; border: 2px solid var(--tinta); border-radius: 6px; padding: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; background: var(--papel-2); }
+.momento h2 { font-size: 30px; line-height: 1.1; }
+.momento p { font-size: 17px; line-height: 1.55; color: var(--tinta-3); }
+.momento--escuro { background: var(--tinta); color: var(--papel); }
+.momento--escuro p, .momento--escuro .rotulo { color: #e6e0d2; }
+.momento--escuro :focus-visible { outline-color: #fff; }
+
+/* dossiê */
+.previas { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.previa { margin: 0; width: 150px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.previa img { width: 100%; max-height: 190px; object-fit: contain; background: #e7e1d2; border-radius: 4px; padding: 6px; }
+.acoes-topo { display: flex; gap: 12px; flex-wrap: wrap; }
+.prazo { border: 2px solid var(--borda); border-left-width: 10px; border-radius: 6px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; background: var(--papel-2); }
+.prazo h2 { font-size: 28px; }
+.prazo--ok { border-color: var(--baixo); }
+.prazo--atencao { border-color: var(--medio); }
+.prazo--vencido { border-color: var(--alto); }
+.dados { margin: 0 0 20px; padding: 0; list-style: none; border-top: 1px solid var(--linha); }
+.dados li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--linha); overflow-wrap: anywhere; }
+.mono { font-family: var(--mono); }
+.selo { flex: none; align-self: flex-start; font: 500 12px var(--mono); padding: 2px 8px; border-radius: 3px; border: 1.5px solid; white-space: nowrap; }
+.selo--ok { color: var(--baixo); border-color: var(--baixo); }
+.selo--conferir { color: var(--medio); border-color: var(--medio); }
+.cit { font: 500 12px var(--mono); margin-left: 2px; color: var(--baixo); cursor: help; }
+
+@media print {
+  .cabecalho, .pular, .nao-imprimir, .sr-only { display: none !important; }
+  body { background: #fff; }
+  .pagina { padding: 0; max-width: none; }
+  textarea { border: none; resize: none; overflow: visible; }
+  a { text-decoration: none; }
+}
