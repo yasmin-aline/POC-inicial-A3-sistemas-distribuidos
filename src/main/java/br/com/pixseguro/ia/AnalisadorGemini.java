@@ -41,7 +41,7 @@ public class AnalisadorGemini {
             pontuacao é um inteiro de 0 a 10. sinais são evidências observáveis no texto, em português.
             dica é uma orientação prática e conservadora. Não recomende fazer o Pix quando houver dúvida.
             Uma mensagem sem sinais claros não prova que o pagamento é seguro.
-            Descreva só o que se observa. Não classifique juridicamente o fato nem cite artigos de lei ou
+            Descreva só o que se observa. Não use travessão (— ou –) em nenhum texto. Não classifique juridicamente o fato nem cite artigos de lei ou
             nomes de crimes (por exemplo, não diga "falsidade ideológica" nem "estelionato").
             fontes lista os ids das REFERÊNCIAS que você usou na dica (lista vazia se não usou nenhuma).
             """;
@@ -58,7 +58,7 @@ public class AnalisadorGemini {
             pontuacao é um inteiro de 0 a 10. sinais são evidências observáveis na conversa, em português.
             dica é uma orientação prática e conservadora. Não recomende fazer o Pix quando houver dúvida.
             Uma conversa sem sinais claros não prova que o pagamento é seguro.
-            Descreva só o que se observa. Não classifique juridicamente o fato nem cite artigos de lei ou
+            Descreva só o que se observa. Não use travessão (— ou –) em nenhum texto. Não classifique juridicamente o fato nem cite artigos de lei ou
             nomes de crimes (por exemplo, não diga "falsidade ideológica" nem "estelionato").
             fontes lista os ids das REFERÊNCIAS que você usou na dica (lista vazia se não usou nenhuma).
             Se legivel for false, use risco "BAIXO", pontuacao 0, sinais [] e explique na dica.
@@ -187,7 +187,12 @@ public class AnalisadorGemini {
         }
         JsonNode envelope = mapper.readTree(resposta);
         String saida = envelope.path("candidates").path(0).path("content").path("parts").path(0).path("text").asText();
-        return mapper.readTree(extrairJson(saida));
+        return mapper.readTree(semTravessao(extrairJson(saida)));
+    }
+
+    /** O modelo costuma usar travessão em frases; trocamos por vírgula (ou hífen em intervalos) antes de ler o JSON. */
+    static String semTravessao(String texto) {
+        return texto.replaceAll("\\s+[\u2014\u2013]\\s+", ", ").replaceAll("[\u2014\u2013]", "-");
     }
 
     private static ResultadoAnalise lerResultado(JsonNode json, Set<String> idsValidos) {

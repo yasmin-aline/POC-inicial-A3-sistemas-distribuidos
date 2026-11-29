@@ -130,9 +130,7 @@ export class Resultado implements OnInit {
   }
 
   protected ativo(id: Risco): boolean {
-    const risco = this.r()?.risco;
-    const ordem: Risco[] = ['BAIXO', 'MEDIO', 'ALTO'];
-    return !!risco && ordem.indexOf(id) <= ordem.indexOf(risco);
+    return this.r()?.risco === id;
   }
 
   protected nova(): void {
