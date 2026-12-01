@@ -4,7 +4,7 @@ Este documento reúne os testes do projeto: o que existe, como rodar e o que foi
 
 ## 1. Testes automatizados do back-end (JUnit 5 + Spring Boot Test)
 
-Rodar: `mvn clean test` (precisa de Java 17 e Maven; usa H2 em memória (mesmo que você use MySQL para rodar o app), não precisa de chave do Gemini nem de MySQL instalado).
+Rodar: `mvn clean test` (precisa de Java 17 e Maven; usa H2 em memória e não precisa de chave do Gemini nem de MySQL instalado).
 
 | Classe | Testes | O que cobre |
 |---|---:|---|
@@ -22,6 +22,12 @@ Rodar: `mvn clean test` (precisa de Java 17 e Maven; usa H2 em memória (mesmo q
 | `TentativaCrudTest` | 8 | **CRUD de transações simuladas** + persistência: criar, listar, consultar, atualizar observação (PATCH), excluir, posse, 400/404/401, apagar a conta apaga as transações (`CASCADE`) |
 | `LimiteAutenticacaoTest` | 1 | 4ª tentativa de login no minuto recebe 429 com `Retry-After` |
 | **Total** | **68** | |
+
+> **Atenção às variáveis de ambiente:** se o terminal ainda tiver `SPRING_PROFILES_ACTIVE=mysql` (ou `SPRING_DATASOURCE_*`) exportadas de uma execução do app, o `mvn test` usa o MySQL e **grava contas e registros de teste nele**. Para rodar sempre em H2, num Git Bash:
+> ```bash
+> env -u SPRING_PROFILES_ACTIVE -u SPRING_DATASOURCE_URL -u SPRING_DATASOURCE_USERNAME -u SPRING_DATASOURCE_PASSWORD mvn clean test
+> ```
+> Rodar a suíte contra o MySQL também é válido (prova que as migrations e as chaves estrangeiras funcionam nele), mas use um banco descartável.
 
 Os testes antigos de API (`FluxoCompletoTest`, `PixPreflightTest`, `AnaliseImagemTest`, `IaForaDoArTest`, `LimiteImagemTest`) importam `AuthTestConfig`, que cria uma conta de teste e manda o token em toda chamada. `ContaDeTeste` cria contas reais pela API (cadastro + login) para os testes de CRUD e de posse dos dados.
 
@@ -77,14 +83,36 @@ Faça com o app rodando (local ou no Render) e `GEMINI_API_KEY` configurada.
 | 9 | Navegar só com Tab/Enter/Setas | todos os controles alcançáveis, foco visível |
 | 10 | Abrir `/swagger-ui.html` e `/actuator/health` | documentação aparece; health = `UP` |
 
-## 5. Limites desta documentação (honestidade)
-- A suíte JUnit (68 testes) foi escrita e revisada por sintaxe, mas **só roda onde o Maven consegue baixar as
-  dependências**. Rode `mvn clean test` e anote o resultado real antes de entregar.
-- Os testes JUnit rodam em H2. A compatibilidade das migrations com MySQL só se confirma subindo o app com
-  `SPRING_PROFILES_ACTIVE=mysql` (veja `docs/MYSQL.md`) e conferindo as tabelas no Workbench.
-- `audit.py` e `teclado.py` foram escritos antes do login; para rodá-los de novo é preciso entrar primeiro
-  (`auth_flow.py` já cobre a tela de entrada).
-- Os testes de interface usam respostas **simuladas** da IA. A leitura real do print pelo Gemini deve ser conferida
-  manualmente (passos 2, 3 e 5 do roteiro) com sua chave.
-- A acessibilidade foi checada por ferramenta automática e por roteiro de teclado; **não** houve teste com leitor de
-  tela real (NVDA/VoiceOver). Se der tempo, faça um teste rápido e registre.
+## 5. Execução automática no GitHub Actions
+O arquivo `.github/workflows/testes.yml` roda a cada push: no back-end, `mvn clean test` (Java 17, JUnit 5, banco H2 em
+memória); no front-end, `npm ci`, `ng test` (Vitest) e `npm run build`. O resultado fica na aba **Actions** do
+repositório, e os relatórios do JUnit ficam disponíveis como artefato da execução. Na última execução, os dois jobs
+passaram.
+
+## 6. Teste de desempenho (k6)
+Script: `testes/desempenho.k6.js`. Mede o tempo de resposta da API publicada no Render (plano gratuito) em três cenários.
+Os endpoints de análise de imagem e de dossiê ficam fora da carga (limite por IP e cota da IA); a IA é medida à parte,
+com poucas chamadas.
+
+Como rodar (a senha é digitada só no terminal):
+```bash
+winget install k6          # ou outro instalador do k6
+k6 run -e BASE=https://SEU-APP.onrender.com -e EMAIL=usuario@teste -e SENHA=sua-senha -e PERFIL=normal testes/desempenho.k6.js
+```
+`PERFIL` aceita `normal` (10 usuários por 2 min), `pico` (sobe a 50 usuários, segura 1 min e desce) e `ia` (5 análises
+de texto em sequência).
+
+| Cenário | Usuários | Requisições | Req/s | Média | p95 | Máximo | Erros |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Normal | 10 | 1.587 | 12,6 | 571,7 ms | 1,16 s | 2,5 s | 0,00% |
+| Pico | até 50 | 3.512 | 30,5 | 1,03 s | 2,46 s | 7,68 s | 0,00% |
+| IA (5 análises) | 1 | 5 análises | n/a | cerca de 2,1 s por análise | n/a | cerca de 4,0 s | 0,00% |
+
+Critério adotado: p95 abaixo de 1,5 s e erros abaixo de 1%. O cenário normal atendeu; no pico o p95 passou do critério,
+sem erros, o que é compatível com os recursos do plano gratuito. Cada cenário foi executado uma vez, de um único ponto de
+rede (os tempos incluem a latência da internet).
+
+## 7. Limites desta documentação
+- Os testes JUnit rodam em H2. A compatibilidade das migrations com MySQL se confirma subindo o app com
+  `SPRING_PROFILES_ACTIVE=mysql` (veja `docs/MYSQL.md`) ou no próprio TiDB Cloud em produção.
+- Não houve teste de usabilidade automatizado nem teste com leitor de tela real; a avaliação com pessoas é feita à parte.
